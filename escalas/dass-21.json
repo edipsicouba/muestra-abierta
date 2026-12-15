@@ -1,0 +1,55 @@
+{
+  "id": "dass-21",
+  "sigla": "DASS-21",
+  "nombre": "Escalas de Depresión, Ansiedad y Estrés (21 ítems)",
+  "mide": "Depresión, ansiedad y estrés en la última semana",
+  "items": 21,
+  "formato_respuesta": "0 No me pasó · 1 Me pasó un poco · 2 Me pasó bastante · 3 Me pasó mucho",
+  "minutos": 5,
+  "puntuacion": {
+    "rango": "0 a 21 por subescala (0 a 42 si se duplica)",
+    "como": "Sumar 7 ítems por subescala. Depresión: 3, 5, 10, 13, 16, 17, 21. Ansiedad: 2, 4, 7, 9, 15, 19, 20. Estrés: 1, 6, 8, 11, 12, 14, 18. Para comparar con las normas del DASS-42, multiplicar cada subescala por 2.",
+    "cortes": [
+      {
+        "subescala": "Depresión",
+        "normal": "0-4",
+        "leve": "5-6",
+        "moderado": "7-10",
+        "severo": "11-13",
+        "extremo": "14+"
+      },
+      {
+        "subescala": "Ansiedad",
+        "normal": "0-3",
+        "leve": "4-5",
+        "moderado": "6-7",
+        "severo": "8-9",
+        "extremo": "10+"
+      },
+      {
+        "subescala": "Estrés",
+        "normal": "0-7",
+        "leve": "8-9",
+        "moderado": "10-12",
+        "severo": "13-16",
+        "extremo": "17+"
+      }
+    ],
+    "notas": "Los cortes de la tabla son para puntajes crudos del DASS-21, sin duplicar."
+  },
+  "licencia": {
+    "tipo": "Dominio público",
+    "detalle": "Según el sitio oficial (UNSW), el DASS es de dominio público y no hace falta permiso. Las traducciones publicadas allí también son libres.",
+    "verificada_el": "2026-12-15",
+    "fuente": "https://dass.psy.unsw.edu.au/DASSFAQ.htm"
+  },
+  "version_es": {
+    "referencia": "El sitio oficial lista traducciones al español; falta elegir y citar la recomendada para Argentina.",
+    "doi": null
+  },
+  "original": "Lovibond, S. H. y Lovibond, P. F. (1995). Manual for the Depression Anxiety Stress Scales. Sydney: Psychology Foundation.",
+  "pendiente": [
+    "Revisar la asignación de ítems contra la clave oficial.",
+    "Elegir y citar la versión en español recomendada."
+  ]
+}

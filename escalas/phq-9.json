@@ -1,0 +1,53 @@
+{
+  "id": "phq-9",
+  "sigla": "PHQ-9",
+  "nombre": "Cuestionario de Salud del Paciente (9 ítems)",
+  "mide": "Síntomas depresivos en las últimas dos semanas",
+  "items": 9,
+  "formato_respuesta": "0 Para nada · 1 Varios días · 2 Más de la mitad de los días · 3 Casi todos los días",
+  "minutos": 3,
+  "puntuacion": {
+    "rango": "0 a 27",
+    "como": "Sumar los 9 ítems.",
+    "cortes": [
+      {
+        "desde": 0,
+        "hasta": 4,
+        "etiqueta": "Mínimo"
+      },
+      {
+        "desde": 5,
+        "hasta": 9,
+        "etiqueta": "Leve"
+      },
+      {
+        "desde": 10,
+        "hasta": 14,
+        "etiqueta": "Moderado"
+      },
+      {
+        "desde": 15,
+        "hasta": 19,
+        "etiqueta": "Moderadamente grave"
+      },
+      {
+        "desde": 20,
+        "hasta": 27,
+        "etiqueta": "Grave"
+      }
+    ],
+    "notas": "En la validación argentina (Urtasun et al., 2019) el punto de corte óptimo para episodio depresivo mayor fue 8 o más. El ítem 9 pregunta por pensamientos de muerte: un estudio que lo use tiene que prever qué hace con una respuesta positiva."
+  },
+  "licencia": {
+    "tipo": "Dominio público",
+    "detalle": "Las instrucciones oficiales del PHQ dicen que no hace falta permiso para reproducirlo, traducirlo, mostrarlo o distribuirlo.",
+    "verificada_el": "2026-12-15",
+    "fuente": "https://manual.jointcommission.org/pub/BHCInstruments/RomInstr00054/instructions_PHQ.pdf"
+  },
+  "version_es": {
+    "referencia": "Urtasun, M., Daray, F. M., Teti, G. L. et al. (2019). Validation and calibration of the patient health questionnaire (PHQ-9) in Argentina. BMC Psychiatry, 19, 291.",
+    "doi": "10.1186/s12888-019-2262-9"
+  },
+  "original": "Kroenke, K., Spitzer, R. L. y Williams, J. B. W. (2001). The PHQ-9. Journal of General Internal Medicine, 16(9), 606-613.",
+  "pendiente": []
+}

@@ -1,0 +1,40 @@
+{
+  "id": "who-5",
+  "sigla": "WHO-5",
+  "nombre": "Índice de Bienestar de la OMS (5 ítems)",
+  "mide": "Bienestar psicológico en las últimas dos semanas",
+  "items": 5,
+  "formato_respuesta": "0 Nunca a 5 Todo el tiempo",
+  "minutos": 2,
+  "puntuacion": {
+    "rango": "0 a 25 (crudo) o 0 a 100 (porcentaje)",
+    "como": "Sumar los 5 ítems y multiplicar por 4 para obtener el porcentaje.",
+    "cortes": [
+      {
+        "desde": 0,
+        "hasta": 49,
+        "etiqueta": "Bienestar bajo (en porcentaje; sugiere evaluar más)"
+      },
+      {
+        "desde": 50,
+        "hasta": 100,
+        "etiqueta": "Sin indicio de bienestar bajo"
+      }
+    ],
+    "notas": "Un puntaje más alto indica más bienestar. Menos de 50 % (crudo menor a 13) se sugiere como señal para una evaluación más completa."
+  },
+  "licencia": {
+    "tipo": "CC BY-NC-SA 3.0 IGO",
+    "detalle": "© Organización Mundial de la Salud 2024. Uso libre con atribución, sin fines comerciales y compartiendo bajo la misma licencia.",
+    "verificada_el": "2026-12-15",
+    "fuente": "https://cdn.who.int/media/docs/default-source/mental-health/who-5_english-original4da539d6ed4b49389e3afe47cda2326a.pdf"
+  },
+  "version_es": {
+    "referencia": "La OMS publica versiones traducidas; falta elegir y citar la versión en español que se recomiende.",
+    "doi": null
+  },
+  "original": "World Health Organization (2024). The World Health Organization-Five Well-Being Index (WHO-5).",
+  "pendiente": [
+    "Elegir y citar la versión en español recomendada."
+  ]
+}

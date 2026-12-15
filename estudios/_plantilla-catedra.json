@@ -1,0 +1,44 @@
+{
+  "id": "universidad-materia-tema-breve",
+  "titulo": "Título del trabajo práctico tal como lo verá la gente",
+  "resumen": "En dos o tres oraciones: qué se investiga y por qué importa. Sin jerga.",
+  "area": "Psicología clínica",
+  "universidad": "uba",
+  "unidad_academica": "Facultad de Psicología",
+  "responsable": {
+    "nombre": "Nombre del grupo o de quien coordina",
+    "rol": "Estudiantes",
+    "contacto": "correo@ejemplo.com"
+  },
+  "aval": {
+    "tipo": "catedra",
+    "materia": "Nombre de la materia",
+    "catedra": "Cátedra (por ejemplo, Cátedra I)",
+    "docente": "Docente a cargo de la comisión",
+    "periodo": "Cuatrimestre y año, por ejemplo 1C 2027"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "A quién buscan, en una oración",
+    "edad_min": 18,
+    "edad_max": null,
+    "requisitos": [
+      "Vivir en Argentina"
+    ]
+  },
+  "modalidad": "online",
+  "alcance": "Todo el país",
+  "duracion_minutos": 15,
+  "fecha_publicacion": "2027-01-10",
+  "fecha_cierre": "2027-04-30",
+  "enlace": "https://enlace-al-formulario-del-equipo",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Edad",
+    "Género",
+    "Provincia"
+  ],
+  "temas_sensibles": [],
+  "devolucion": "Cómo y cuándo van a compartir los resultados con quienes participaron",
+  "escalas_usadas": []
+}

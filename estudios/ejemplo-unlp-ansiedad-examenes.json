@@ -1,0 +1,47 @@
+{
+  "id": "ejemplo-unlp-ansiedad-examenes",
+  "ejemplo": true,
+  "titulo": "Ansiedad ante los exámenes en primer año",
+  "resumen": "Estudiamos qué estrategias usan ingresantes para manejar los nervios antes de rendir y cuáles les sirven más.",
+  "area": "Psicología educacional",
+  "universidad": "unlp",
+  "unidad_academica": "Facultad de Psicología",
+  "responsable": {
+    "nombre": "Martín Quiroga",
+    "rol": "Investigador responsable",
+    "contacto": "ansiedad.examenes@example.org"
+  },
+  "aval": {
+    "tipo": "comite",
+    "nombre": "Comité de Ética de ejemplo, UNLP",
+    "codigo": "Res. 12/2026, 20 de octubre de 2026"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Ingresantes 2026 de cualquier carrera",
+    "edad_min": 18,
+    "edad_max": 25,
+    "requisitos": [
+      "Haber rendido al menos un parcial"
+    ]
+  },
+  "modalidad": "online",
+  "alcance": "Todo el país",
+  "duracion_minutos": 10,
+  "fecha_publicacion": "2026-12-05",
+  "fecha_cierre": "2026-12-22",
+  "enlace": "https://example.org/formulario-ansiedad",
+  "plataforma_formulario": "LimeSurvey",
+  "datos_que_pide": [
+    "Edad",
+    "Carrera",
+    "Año de ingreso"
+  ],
+  "temas_sensibles": [
+    "Salud mental"
+  ],
+  "devolucion": "Charla abierta en la facultad en abril de 2027.",
+  "escalas_usadas": [
+    "gad-7"
+  ]
+}

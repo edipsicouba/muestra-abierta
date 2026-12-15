@@ -1,0 +1,50 @@
+{
+  "id": "gad-7",
+  "sigla": "GAD-7",
+  "nombre": "Escala de Trastorno de Ansiedad Generalizada (7 ítems)",
+  "mide": "Síntomas de ansiedad en las últimas dos semanas",
+  "items": 7,
+  "formato_respuesta": "0 Para nada · 1 Varios días · 2 Más de la mitad de los días · 3 Casi todos los días",
+  "minutos": 2,
+  "puntuacion": {
+    "rango": "0 a 21",
+    "como": "Sumar los 7 ítems.",
+    "cortes": [
+      {
+        "desde": 0,
+        "hasta": 4,
+        "etiqueta": "Mínimo"
+      },
+      {
+        "desde": 5,
+        "hasta": 9,
+        "etiqueta": "Leve"
+      },
+      {
+        "desde": 10,
+        "hasta": 14,
+        "etiqueta": "Moderado"
+      },
+      {
+        "desde": 15,
+        "hasta": 21,
+        "etiqueta": "Grave"
+      }
+    ],
+    "notas": "10 o más es el umbral recomendado para seguir evaluando. En la adaptación española, 10 tuvo sensibilidad de 86,8 % y especificidad de 93,4 %."
+  },
+  "licencia": {
+    "tipo": "Dominio público",
+    "detalle": "Mismo aviso que el PHQ-9: no hace falta permiso para reproducirla, traducirla, mostrarla o distribuirla.",
+    "verificada_el": "2026-12-15",
+    "fuente": "https://manual.jointcommission.org/pub/BHCInstruments/RomInstr00054/instructions_PHQ.pdf"
+  },
+  "version_es": {
+    "referencia": "García-Campayo, J., Zamorano, E., Ruiz, M. A. et al. (2010). Cultural adaptation into Spanish of the generalized anxiety disorder-7 (GAD-7) scale as a screening tool. Health and Quality of Life Outcomes, 8, 8.",
+    "doi": "10.1186/1477-7525-8-8"
+  },
+  "original": "Spitzer, R. L., Kroenke, K., Williams, J. B. W. y Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: the GAD-7. Archives of Internal Medicine, 166(10), 1092-1097.",
+  "pendiente": [
+    "Sumar una validación argentina o latinoamericana si existe."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "rosenberg",
+  "sigla": "RSES",
+  "nombre": "Escala de Autoestima de Rosenberg",
+  "mide": "Autoestima global",
+  "items": 10,
+  "formato_respuesta": "Muy de acuerdo · De acuerdo · En desacuerdo · Muy en desacuerdo",
+  "minutos": 2,
+  "puntuacion": {
+    "rango": "0 a 30",
+    "como": "Ítems 1, 2, 4, 6 y 7: muy de acuerdo 3, de acuerdo 2, en desacuerdo 1, muy en desacuerdo 0. Ítems 3, 5, 8, 9 y 10 se puntúan al revés. Sumar todo.",
+    "cortes": [],
+    "notas": "La fuente oficial no da puntos de corte. Un puntaje más alto indica más autoestima."
+  },
+  "licencia": {
+    "tipo": "Dominio público",
+    "detalle": "El Departamento de Sociología de la Universidad de Maryland dice que se puede usar, traducir y adaptar sin cargo ni aviso, citando la fuente.",
+    "verificada_el": "2026-12-15",
+    "fuente": "https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale"
+  },
+  "version_es": {
+    "referencia": "Falta elegir y citar una adaptación argentina.",
+    "doi": null
+  },
+  "original": "Rosenberg, M. (1965). Society and the adolescent self-image. Princeton University Press.",
+  "pendiente": [
+    "Elegir y citar una adaptación argentina."
+  ]
+}

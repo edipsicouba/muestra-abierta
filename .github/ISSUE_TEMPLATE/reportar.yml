@@ -1,0 +1,9 @@
+name: Reportar un problema
+description: Un enlace roto, un aval dudoso, preguntas fuera de lugar o un error en la página.
+title: "Reporte: "
+labels: ["reporte"]
+body:
+  - type: textarea
+    id: que
+    attributes: { label: "¿Qué pasó?", description: "No pongas datos personales tuyos ni de otras personas." }
+    validations: { required: true }

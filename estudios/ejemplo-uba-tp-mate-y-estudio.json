@@ -1,0 +1,42 @@
+{
+  "id": "ejemplo-uba-tp-mate-y-estudio",
+  "ejemplo": true,
+  "titulo": "¿Con quién estudiás? Hábitos de estudio en grupo",
+  "resumen": "Trabajo práctico de una comisión: queremos conocer cómo se arman los grupos de estudio y qué los hace funcionar.",
+  "area": "Psicología social",
+  "universidad": "uba",
+  "unidad_academica": "Facultad de Psicología",
+  "responsable": {
+    "nombre": "Grupo 4 de la comisión 12",
+    "rol": "Estudiantes",
+    "contacto": "tp.grupo4@example.org"
+  },
+  "aval": {
+    "tipo": "catedra",
+    "materia": "Psicología Social",
+    "catedra": "Cátedra de ejemplo",
+    "docente": "Lic. Paula Romero",
+    "periodo": "Verano 2027"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Estudiantes universitarios que estudian o estudiaron en grupo",
+    "edad_min": 18,
+    "edad_max": null,
+    "requisitos": []
+  },
+  "modalidad": "online",
+  "alcance": "Todo el país",
+  "duracion_minutos": 5,
+  "fecha_publicacion": "2026-12-12",
+  "fecha_cierre": "2027-01-20",
+  "enlace": "https://example.org/formulario-tp",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Edad",
+    "Carrera"
+  ],
+  "temas_sensibles": [],
+  "devolucion": "Compartimos el trabajo terminado en la web del EDI.",
+  "escalas_usadas": []
+}

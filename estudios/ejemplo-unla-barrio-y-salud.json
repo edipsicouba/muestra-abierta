@@ -1,0 +1,44 @@
+{
+  "id": "ejemplo-unla-barrio-y-salud",
+  "ejemplo": true,
+  "titulo": "Vida en el barrio y salud mental comunitaria",
+  "resumen": "Entrevistas cortas en centros barriales para conocer qué espacios de encuentro ayudan al bienestar.",
+  "area": "Psicología comunitaria",
+  "universidad": "unla",
+  "unidad_academica": "Departamento de Salud Comunitaria",
+  "responsable": {
+    "nombre": "Carla Medina",
+    "rol": "Coordinadora del proyecto",
+    "contacto": "barrio.salud@example.org"
+  },
+  "aval": {
+    "tipo": "comite",
+    "nombre": "Comité de Ética de ejemplo, UNLa",
+    "codigo": "Disp. 9/2026, 5 de agosto de 2026"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Personas adultas que viven en el sur del conurbano bonaerense",
+    "edad_min": 18,
+    "edad_max": null,
+    "requisitos": [
+      "Vivir en Lanús, Avellaneda o Lomas de Zamora"
+    ]
+  },
+  "modalidad": "presencial",
+  "alcance": "Buenos Aires",
+  "duracion_minutos": 30,
+  "fecha_publicacion": "2026-10-01",
+  "fecha_cierre": "2027-01-31",
+  "enlace": "https://example.org/turnos-barrio",
+  "plataforma_formulario": "Formulario de turnos",
+  "datos_que_pide": [
+    "Edad",
+    "Barrio"
+  ],
+  "temas_sensibles": [],
+  "devolucion": "Encuentro de devolución en cada centro barrial.",
+  "escalas_usadas": [
+    "who-5"
+  ]
+}

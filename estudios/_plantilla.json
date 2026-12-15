@@ -1,0 +1,42 @@
+{
+  "id": "universidad-tema-breve",
+  "titulo": "Título del estudio tal como lo verá la gente",
+  "resumen": "En dos o tres oraciones: qué se investiga y por qué importa. Sin jerga.",
+  "area": "Psicología clínica",
+  "universidad": "uba",
+  "unidad_academica": "Facultad de Psicología",
+  "responsable": {
+    "nombre": "Nombre y apellido de quien dirige el estudio, o el nombre del grupo",
+    "rol": "Director/a del proyecto",
+    "contacto": "correo@ejemplo.edu.ar"
+  },
+  "aval": {
+    "tipo": "comite",
+    "nombre": "Nombre del comité de ética",
+    "codigo": "Número o código de aprobación, y fecha"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "A quién buscan, en una oración",
+    "edad_min": 18,
+    "edad_max": null,
+    "requisitos": [
+      "Vivir en Argentina"
+    ]
+  },
+  "modalidad": "online",
+  "alcance": "Todo el país",
+  "duracion_minutos": 15,
+  "fecha_publicacion": "2027-01-10",
+  "fecha_cierre": "2027-04-30",
+  "enlace": "https://enlace-al-formulario-del-equipo",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Edad",
+    "Género",
+    "Provincia"
+  ],
+  "temas_sensibles": [],
+  "devolucion": "Cómo y cuándo van a compartir los resultados con quienes participaron",
+  "escalas_usadas": []
+}

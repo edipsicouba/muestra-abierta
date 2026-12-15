@@ -1,0 +1,45 @@
+{
+  "id": "ejemplo-unr-redes-y-animo",
+  "ejemplo": true,
+  "titulo": "Uso de redes sociales y estado de ánimo",
+  "resumen": "Queremos ver si el tiempo y la forma de usar redes se relacionan con el ánimo durante la semana.",
+  "area": "Psicología clínica",
+  "universidad": "unr",
+  "unidad_academica": "Facultad de Psicología",
+  "responsable": {
+    "nombre": "Julián Ortiz",
+    "rol": "Director del proyecto",
+    "contacto": "redes.animo@example.org"
+  },
+  "aval": {
+    "tipo": "comite",
+    "nombre": "Comité de Ética de ejemplo, UNR",
+    "codigo": "Exp. 77/2026, 15 de septiembre de 2026"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Personas de 18 a 35 años que usan redes a diario",
+    "edad_min": 18,
+    "edad_max": 35,
+    "requisitos": []
+  },
+  "modalidad": "online",
+  "alcance": "Todo el país",
+  "duracion_minutos": 15,
+  "fecha_publicacion": "2026-11-20",
+  "fecha_cierre": "2027-02-28",
+  "enlace": "https://example.org/formulario-redes",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Edad",
+    "Tiempo de uso de redes"
+  ],
+  "temas_sensibles": [
+    "Salud mental"
+  ],
+  "devolucion": "Artículo de divulgación en 2027.",
+  "escalas_usadas": [
+    "phq-9",
+    "dass-21"
+  ]
+}

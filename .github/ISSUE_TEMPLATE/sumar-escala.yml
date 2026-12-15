@@ -1,0 +1,16 @@
+name: Proponer una escala libre
+description: Una escala en español que se pueda reproducir sin permiso.
+title: "Escala: "
+labels: ["escala"]
+body:
+  - type: input
+    id: nombre
+    attributes: { label: Nombre y sigla }
+    validations: { required: true }
+  - type: input
+    id: licencia
+    attributes: { label: "Enlace oficial que muestra que es de uso libre" }
+    validations: { required: true }
+  - type: input
+    id: espanol
+    attributes: { label: "Versión en español validada (cita y DOI), si existe" }

@@ -1,0 +1,36 @@
+{
+  "id": "asrs-v1-1",
+  "sigla": "ASRS v1.1",
+  "nombre": "Escala de autorreporte de TDAH en adultos (cribado de 6 ítems)",
+  "mide": "Síntomas de TDAH en adultos en los últimos 6 meses",
+  "items": 6,
+  "formato_respuesta": "Nunca · Rara vez · A veces · Con frecuencia · Muy frecuentemente",
+  "minutos": 2,
+  "puntuacion": {
+    "rango": "0 a 6 respuestas en la zona sombreada",
+    "como": "Contar cuántas respuestas caen en la zona sombreada de la hoja oficial.",
+    "cortes": [
+      {
+        "desde": 4,
+        "hasta": 6,
+        "etiqueta": "Síntomas compatibles con TDAH adulto; conviene una evaluación"
+      }
+    ],
+    "notas": "Es un cribado, no un diagnóstico. Los autores piden no alterar el instrumento (opciones, puntuación y sombreado) y prefieren que se enlace su PDF oficial."
+  },
+  "licencia": {
+    "tipo": "Uso libre sin permiso, sin modificar",
+    "detalle": "Uso libre y sin aprobación formal para el cribado de 6 ítems. Hay que citar el artículo original e incluir el aviso de copyright. La lista de 18 ítems y el ASRS-5 piden permiso aparte.",
+    "verificada_el": "2026-12-15",
+    "fuente": "https://www.hcp.med.harvard.edu/ncs/asrs.php"
+  },
+  "version_es": {
+    "referencia": "La página oficial ofrece versiones en español. Los autores aclaran que las traducciones no tienen validación cultural.",
+    "doi": null
+  },
+  "original": "Kessler, R. C., Adler, L., Ames, M. et al. (2005). The World Health Organization Adult ADHD Self-Report Scale (ASRS). Psychological Medicine, 35(2), 245-256.",
+  "pendiente": [
+    "Confirmar en el PDF oficial qué opciones están sombreadas en cada ítem.",
+    "Copiar el aviso de copyright exacto del PDF en español."
+  ]
+}

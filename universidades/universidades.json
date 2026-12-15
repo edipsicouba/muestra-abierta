@@ -1,0 +1,10 @@
+[
+  { "id": "uba",   "nombre": "Universidad de Buenos Aires",           "sigla": "UBA",   "provincia": "CABA" },
+  { "id": "unlp",  "nombre": "Universidad Nacional de La Plata",      "sigla": "UNLP",  "provincia": "Buenos Aires" },
+  { "id": "unla",  "nombre": "Universidad Nacional de Lanús",         "sigla": "UNLa",  "provincia": "Buenos Aires" },
+  { "id": "unmdp", "nombre": "Universidad Nacional de Mar del Plata", "sigla": "UNMdP", "provincia": "Buenos Aires" },
+  { "id": "unc",   "nombre": "Universidad Nacional de Córdoba",       "sigla": "UNC",   "provincia": "Córdoba" },
+  { "id": "unr",   "nombre": "Universidad Nacional de Rosario",       "sigla": "UNR",   "provincia": "Santa Fe" },
+  { "id": "unsl",  "nombre": "Universidad Nacional de San Luis",      "sigla": "UNSL",  "provincia": "San Luis" },
+  { "id": "unt",   "nombre": "Universidad Nacional de Tucumán",       "sigla": "UNT",   "provincia": "Tucumán" }
+]

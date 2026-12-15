@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muestra Abierta</title>
+<meta name="claude:search" content="Listado abierto de investigaciones universitarias y trabajos prácticos que buscan participantes, con filtros por universidad, área, tipo de aval, modalidad y duración. Cada estudio muestra su aval y lleva al formulario del equipo. Incluye fichas de escalas psicológicas de uso libre, un formulario que arma la ficha para publicar y un pedido listo para una IA. Estética naranja y morada, tipografía Montserrat.">
+<meta name="description" content="Investigaciones de universidades argentinas que buscan participantes. La plataforma no guarda respuestas: cada estudio te lleva al formulario de su equipo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="top">
+  <div class="ancho band" style="padding-block:14px">
+    <a class="marca" href="#estudios" aria-label="Muestra Abierta, inicio">
+      <img class="logo-edi" src="logo-edi.png" alt="EDI Orgullo UBA" width="68" height="38">
+      <span>Muestra Abierta<small class="de-edi">del EDI · Psicología UBA</small></span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#estudios" data-v="estudios">Estudios</a>
+      <a href="#escalas" data-v="escalas">Escalas libres</a>
+      <a href="#publicar" data-v="publicar">Publicar un estudio</a>
+      <a href="#como-funciona" data-v="como-funciona">Cómo funciona</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ESTUDIOS -->
+  <section id="v-estudios" data-vista="estudios">
+    <div class="portada band" style="padding-top:12px">
+      <div class="ancho">
+        <h1>Investigaciones que buscan participantes</h1>
+        <p class="bajada">Estudios y trabajos prácticos de universidades argentinas, cada uno con su aval. Elegís uno y respondés en el formulario de su equipo: acá no guardamos nada.</p>
+        <div class="buscador">
+          <input id="q" type="search" aria-label="Buscar estudios" placeholder="Buscar por tema, carrera o universidad" autocomplete="off">
+        </div>
+        <span class="aviso-ejemplo" id="aviso-ejemplo" hidden>Los estudios que ves son inventados, para mostrar cómo se vería.</span>
+      </div>
+    </div>
+    <div class="band">
+      <div class="ancho">
+        <div class="filtros" role="group" aria-label="Filtros">
+          <label for="f-area">Área<select id="f-area"><option value="">Todas</option></select></label>
+          <label for="f-uni">Universidad<select id="f-uni"><option value="">Todas</option></select></label>
+          <label for="f-aval">Aval<select id="f-aval"><option value="">Todos</option><option value="comite">Con comité de ética</option><option value="catedra">Trabajo práctico</option></select></label>
+          <label for="f-mod">Modalidad<select id="f-mod"><option value="">Todas</option><option value="online">Online</option><option value="presencial">Presencial</option><option value="mixta">Mixta</option></select></label>
+          <label for="f-dur">Duración<select id="f-dur"><option value="">Cualquiera</option><option value="10">Hasta 10 min</option><option value="20">Hasta 20 min</option><option value="45">Hasta 45 min</option></select></label>
+          <label for="f-orden">Ordenar<select id="f-orden"><option value="cierre">Cierran antes</option><option value="nuevos">Más nuevos</option><option value="cortos">Más cortos</option></select></label>
+          <label class="check" for="f-cerrados"><input id="f-cerrados" type="checkbox"> Ver cerrados</label>
+        </div>
+        <p class="resultado" id="resultado" aria-live="polite"></p>
+        <div class="grilla" id="lista"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALAS -->
+  <section id="v-escalas" data-vista="escalas" hidden>
+    <div class="band">
+      <div class="ancho">
+        <h2>Escalas de uso libre en español</h2>
+        <p style="max-width:70ch">Para armar encuestas sin pedir permisos ni pagar licencias. Cada ficha dice cómo se puntúa, con qué licencia se puede usar y de dónde sale. Antes de usar una, leé la fuente original.</p>
+        <div class="escalas" id="escalas"></div>
+        <div class="fuera">
+          <h3>Las que no están, y por qué</h3>
+          <p style="margin:0">Solo sumamos escalas cuya licencia permite reproducirlas libremente. Quedan afuera las que tienen derechos de autor o se venden, como el BDI-II, el STAI o el MULTI-30. Si conocés una escala libre que falte, podés sumarla con la guía para colaborar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICAR -->
+  <section id="v-publicar" data-vista="publicar" hidden>
+    <div class="band">
+      <div class="ancho">
+        <h2>Publicar un estudio</h2>
+        <p style="max-width:70ch">Gratis, para equipos de investigación y para trabajos prácticos de cualquier universidad argentina. Lo revisa una persona de moderación antes de que aparezca.</p>
+        <div class="pasos">
+          <div class="paso"><b>Tu formulario</b>En Google Forms o donde quieras, empezando con el consentimiento informado. Solo personas adultas.</div>
+          <div class="paso"><b>Un aval</b>El número de aprobación de un comité de ética, o la materia y docente si es un trabajo práctico.</div>
+          <div class="paso"><b>La ficha</b>Completás los datos acá abajo, o se los pasás a una IA. Te queda un archivo de texto.</div>
+          <div class="paso"><b>Subirla</b>La mandás a moderación o la subís vos a GitHub. Cuando cierra, se oculta sola.</div>
+        </div>
+        <div class="nota" style="max-width:80ch"><b>¿Pensás presentarlo en un congreso o en una revista?</b> Pedí el aval de un comité de ética antes de empezar a juntar respuestas. Muchos congresos y revistas lo exigen, y en general no se puede pedir después de recolectar los datos.</div>
+
+        <div class="dos" style="margin-top:22px">
+          <div class="camino" id="armar">
+            <h3>Armá la ficha acá</h3>
+            <p>Completá los datos. El texto de la ficha se arma solo, abajo.</p>
+            <form id="form-ficha" class="ficha" novalidate>
+              <label for="c-titulo">Título<input id="c-titulo" maxlength="90" placeholder="¿Con quién estudiás? Hábitos de estudio en grupo"></label>
+              <label for="c-resumen">Resumen (dos o tres oraciones)<textarea id="c-resumen" maxlength="400" rows="3"></textarea></label>
+              <div class="fila">
+                <label for="c-uni">Universidad<select id="c-uni"></select></label>
+                <label for="c-unidad">Facultad o departamento<input id="c-unidad" placeholder="Facultad de Psicología"></label>
+              </div>
+              <label for="c-area">Área<input id="c-area" placeholder="Psicología social"></label>
+              <fieldset><legend>Aval</legend>
+                <label class="check" for="c-av-comite"><input type="radio" name="aval" id="c-av-comite" value="comite" checked> Comité de ética</label>
+                <label class="check" for="c-av-catedra"><input type="radio" name="aval" id="c-av-catedra" value="catedra"> Trabajo práctico de una materia</label>
+              </fieldset>
+              <div id="av-comite" class="fila">
+                <label for="c-comite">Comité de ética<input id="c-comite"></label>
+                <label for="c-codigo">Número o código y fecha<input id="c-codigo"></label>
+              </div>
+              <div id="av-catedra" class="fila" hidden>
+                <label for="c-materia">Materia<input id="c-materia"></label>
+                <label for="c-catedra">Cátedra<input id="c-catedra" placeholder="Cátedra I"></label>
+                <label for="c-docente">Docente a cargo<input id="c-docente"></label>
+                <label for="c-periodo">Cuatrimestre<input id="c-periodo" placeholder="1C 2027"></label>
+              </div>
+              <div class="fila">
+                <label for="c-resp">Responsable o grupo<input id="c-resp"></label>
+                <label for="c-rol">Rol<input id="c-rol" placeholder="Directora del proyecto, Estudiantes..."></label>
+              </div>
+              <label for="c-mail">Correo de contacto<input id="c-mail" type="email" inputmode="email"></label>
+              <label for="c-pob">A quién buscan<input id="c-pob" placeholder="Estudiantes universitarios de todo el país"></label>
+              <div class="fila">
+                <label for="c-emin">Edad mínima<input id="c-emin" type="number" min="18" value="18"></label>
+                <label for="c-emax">Edad máxima (opcional)<input id="c-emax" type="number" min="18"></label>
+                <label for="c-dur">Minutos<input id="c-dur" type="number" min="1" max="180" value="10"></label>
+              </div>
+              <div class="fila">
+                <label for="c-mod">Modalidad<select id="c-mod"><option value="online">Online</option><option value="presencial">Presencial</option><option value="mixta">Mixta</option></select></label>
+                <label for="c-alc">Alcance<input id="c-alc" value="Todo el país"></label>
+                <label for="c-cierre">Cierra el<input id="c-cierre" type="date"></label>
+              </div>
+              <label for="c-enlace">Enlace al formulario<input id="c-enlace" type="url" placeholder="https://forms.gle/..."></label>
+              <label for="c-plat">Dónde está el formulario<input id="c-plat" value="Google Forms"></label>
+              <label for="c-datos">Datos personales que pide (separados por comas)<input id="c-datos" placeholder="Edad, Carrera"></label>
+              <label for="c-sens">Temas sensibles que pregunta, si hay (separados por comas)<input id="c-sens" placeholder="Salud mental"></label>
+              <label for="c-dev">Cómo van a compartir los resultados<input id="c-dev"></label>
+              <label class="check" for="c-consent"><input type="checkbox" id="c-consent"> Mi formulario empieza con el consentimiento informado</label>
+            </form>
+            <ul class="faltan" id="faltan" aria-live="polite"></ul>
+            <div class="copiar"><b id="nombre-archivo">Tu ficha</b><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" id="copiar-ficha" type="button">Copiar</button><button class="btn sec" id="bajar-ficha" type="button">Descargar</button></span></div>
+            <pre id="ficha"></pre>
+            <p id="envio" style="font-size:15px;margin-top:12px"></p>
+          </div>
+          <div>
+            <div class="camino">
+              <h3>O pedíselo a una IA</h3>
+              <p>Copiá este pedido, pegalo en Claude o en la IA que uses y abajo escribí los datos de tu estudio como te salgan. Te devuelve la ficha lista.</p>
+              <div class="copiar"><b>Pedido para la IA</b><button class="btn sec" id="copiar-pedido" type="button">Copiar</button></div>
+              <details><summary>Ver el pedido completo</summary><pre id="pedido"></pre></details>
+            </div>
+            <div class="camino" style="margin-top:16px;border-color:var(--naranja)">
+              <h3>Subila vos y queda a tu nombre</h3>
+              <p>Así tu estudio cuenta como colaboración en el proyecto. Se hace desde el navegador, también en el celular, sin instalar nada.</p>
+              <ol class="subir">
+                <li>Creá una cuenta gratis en GitHub, si no tenés.</li>
+                <li>Entrá al repositorio del proyecto y abrí la carpeta <b>estudios</b>.</li>
+                <li>Tocá <b>Add file</b> y después <b>Create new file</b>.</li>
+                <li>En el nombre poné el de tu ficha (termina en .json) y pegá el texto.</li>
+                <li>Tocá el botón verde: <b>Commit changes…</b> o <b>Propose changes</b>. GitHub arma una copia a tu nombre solo.</li>
+                <li>Tocá <b>Create pull request</b>. Si falta algo, el sistema te lo dice. Moderación lo revisa y lo acepta.</li>
+              </ol>
+              <p id="enlace-repo" style="font-size:15px;margin:0"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="v-como-funciona" data-vista="como-funciona" hidden>
+    <div class="band morado">
+      <div class="ancho">
+        <h2>Cómo funciona</h2>
+        <div class="cols">
+          <div><h3>No guardamos respuestas</h3><p>El botón Participar te lleva al formulario del equipo que investiga. La plataforma no registra quién entra ni qué responde, y no usa cookies ni analítica.</p></div>
+          <div><h3>Cada estudio tiene un aval</h3><p>Un comité de ética identificado, o una materia y su docente si es un trabajo práctico. La ficha muestra cuál es. Si algo no cierra, podés reportarlo.</p></div>
+          <div><h3>Es código abierto</h3><p>Lo impulsa el EDI y todo está en un repositorio público. Agrupaciones, equipos y estudiantes de cualquier universidad pueden sumar estudios, universidades, escalas o mejoras desde su cuenta de GitHub.</p></div>
+          <div><h3>Antes de responder</h3><p>Leé el consentimiento informado del formulario. Participar es voluntario y podés dejar de responder cuando quieras.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="detalle" aria-labelledby="d-titulo"></dialog>
+
+<footer class="band">
+  <div class="ancho">
+    <p style="margin:0 0 8px"><b>Muestra Abierta</b> (nombre provisorio) es un proyecto de código abierto del EDI, Psicología UBA. <a href="https://edipsicouba.net.ar/">Ir a la web del EDI</a></p>
+    <p style="margin:0"> Si necesitás hablar con alguien sobre tu salud mental, la Línea de Salud Mental de la Nación atiende gratis las 24 horas al 0800-999-0091. En una emergencia, llamá al 911.</p>
+  </div>
+</footer>
+
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

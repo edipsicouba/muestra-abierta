@@ -1,0 +1,42 @@
+{
+  "id": "ejemplo-unsl-autoestima-deporte",
+  "ejemplo": true,
+  "titulo": "Autoestima y deporte amateur",
+  "resumen": "Estudiamos si practicar deporte en clubes de barrio se relaciona con la autoestima en adultos jóvenes.",
+  "area": "Psicología del deporte",
+  "universidad": "unsl",
+  "unidad_academica": "Facultad de Psicología",
+  "responsable": {
+    "nombre": "Ramiro Sosa",
+    "rol": "Investigador responsable",
+    "contacto": "autoestima.deporte@example.org"
+  },
+  "aval": {
+    "tipo": "comite",
+    "nombre": "Comité de Ética de ejemplo, UNSL",
+    "codigo": "Res. 3/2026, 2 de marzo de 2026"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Personas de 18 a 30 años",
+    "edad_min": 18,
+    "edad_max": 30,
+    "requisitos": []
+  },
+  "modalidad": "online",
+  "alcance": "Todo el país",
+  "duracion_minutos": 8,
+  "fecha_publicacion": "2026-04-01",
+  "fecha_cierre": "2026-11-30",
+  "enlace": "https://example.org/formulario-deporte",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Edad",
+    "Deporte que practica"
+  ],
+  "temas_sensibles": [],
+  "devolucion": "Resultados en la web de la facultad.",
+  "escalas_usadas": [
+    "rosenberg"
+  ]
+}

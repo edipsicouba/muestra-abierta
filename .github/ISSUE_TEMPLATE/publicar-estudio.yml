@@ -1,0 +1,70 @@
+name: Publicar un estudio
+description: Para equipos que no usan GitHub. Moderación lo carga por vos.
+title: "Publicar: "
+labels: ["estudio nuevo"]
+body:
+  - type: markdown
+    attributes:
+      value: "Completá los datos tal como querés que se vean. Todo lo que pongas acá es público."
+  - type: input
+    id: titulo
+    attributes: { label: Título del estudio }
+    validations: { required: true }
+  - type: textarea
+    id: resumen
+    attributes: { label: "Resumen (dos o tres oraciones, sin jerga)" }
+    validations: { required: true }
+  - type: input
+    id: universidad
+    attributes: { label: Universidad y unidad académica }
+    validations: { required: true }
+  - type: input
+    id: responsable
+    attributes: { label: "Persona responsable, rol y correo institucional" }
+    validations: { required: true }
+  - type: dropdown
+    id: tipo_aval
+    attributes: { label: Tipo de aval, options: ["Comité de ética", "Trabajo práctico de una materia"] }
+    validations: { required: true }
+  - type: input
+    id: aval
+    attributes: { label: "Comité y número de aprobación, o materia, cátedra, docente y cuatrimestre" }
+    validations: { required: true }
+  - type: textarea
+    id: poblacion
+    attributes: { label: "A quién buscan (edad mínima 18) y requisitos" }
+    validations: { required: true }
+  - type: dropdown
+    id: modalidad
+    attributes: { label: Modalidad, options: [Online, Presencial, Mixta] }
+    validations: { required: true }
+  - type: input
+    id: duracion
+    attributes: { label: Duración estimada en minutos }
+    validations: { required: true }
+  - type: input
+    id: cierre
+    attributes: { label: "Fecha de cierre (AAAA-MM-DD)" }
+    validations: { required: true }
+  - type: input
+    id: enlace
+    attributes: { label: Enlace al formulario }
+    validations: { required: true }
+  - type: input
+    id: datos
+    attributes: { label: Qué datos personales pide el formulario }
+    validations: { required: true }
+  - type: input
+    id: sensibles
+    attributes: { label: "Temas sensibles que pregunta, si hay" }
+  - type: input
+    id: devolucion
+    attributes: { label: Cómo van a compartir los resultados }
+    validations: { required: true }
+  - type: checkboxes
+    id: confirmo
+    attributes:
+      label: Confirmación
+      options:
+        - label: El estudio tiene el aval que indiqué y el formulario empieza con el consentimiento informado.
+          required: true

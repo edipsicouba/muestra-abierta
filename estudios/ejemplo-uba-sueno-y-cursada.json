@@ -1,0 +1,43 @@
+{
+  "id": "ejemplo-uba-sueno-y-cursada",
+  "ejemplo": true,
+  "titulo": "Sueño y rendimiento en la cursada",
+  "resumen": "Queremos saber cómo duermen quienes cursan una carrera universitaria y si eso se relaciona con la concentración en clase y en los parciales.",
+  "area": "Psicología de la salud",
+  "universidad": "uba",
+  "unidad_academica": "Facultad de Psicología",
+  "responsable": {
+    "nombre": "Lucía Ferreyra",
+    "rol": "Directora del proyecto",
+    "contacto": "sueno.cursada@example.org"
+  },
+  "aval": {
+    "tipo": "comite",
+    "nombre": "Comité de Ética de ejemplo, Facultad de Psicología",
+    "codigo": "Exp. 0000/2026, 3 de noviembre de 2026"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Estudiantes de grado de cualquier universidad argentina",
+    "edad_min": 18,
+    "edad_max": null,
+    "requisitos": [
+      "Cursar al menos una materia este año"
+    ]
+  },
+  "modalidad": "online",
+  "alcance": "Todo el país",
+  "duracion_minutos": 12,
+  "fecha_publicacion": "2026-12-01",
+  "fecha_cierre": "2027-03-31",
+  "enlace": "https://example.org/formulario-sueno",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Edad",
+    "Carrera",
+    "Horarios de sueño"
+  ],
+  "temas_sensibles": [],
+  "devolucion": "Un informe breve en la web del equipo en julio de 2027.",
+  "escalas_usadas": []
+}

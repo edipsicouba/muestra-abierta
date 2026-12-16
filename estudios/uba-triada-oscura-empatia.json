@@ -1,0 +1,35 @@
+{
+  "id": "uba-triada-oscura-empatia",
+  "titulo": "Tríada oscura de la personalidad y empatía en adultos",
+  "resumen": "Un estudio de estudiantes de Psicología de la UBA sobre la relación entre los rasgos de la llamada tríada oscura de la personalidad y la empatía cognitiva y afectiva. Las respuestas son anónimas y se puede dejar en cualquier momento.",
+  "area": "Psicología de la personalidad",
+  "universidad": "uba",
+  "unidad_academica": "Facultad de Psicología",
+  "aval": {
+    "tipo": "tesis",
+    "nivel": "Investigación de grado",
+    "carrera": "Licenciatura en Psicología"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Personas adultas que vivan en el AMBA",
+    "edad_min": 18,
+    "edad_max": null,
+    "requisitos": []
+  },
+  "modalidad": "online",
+  "alcance": "AMBA",
+  "duracion_minutos": null,
+  "fecha_publicacion": "2026-10-02",
+  "fecha_cierre": null,
+  "enlace": "https://docs.google.com/forms/d/e/1FAIpQLSdOaPmOvUAS-KhZ6yKI5wePMLm7yeGTEOXwP4zIivsfiJ1A3g/viewform",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Correo electrónico",
+    "Datos sociodemográficos (el formulario detalla cuáles)"
+  ],
+  "temas_sensibles": [],
+  "devolucion": "El formulario no lo indica.",
+  "escalas_usadas": [],
+  "origen": "Tesis e investigaciones del EDI"
+}

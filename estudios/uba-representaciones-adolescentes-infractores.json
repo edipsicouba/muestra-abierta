@@ -1,0 +1,34 @@
+{
+  "id": "uba-representaciones-adolescentes-infractores",
+  "titulo": "Representaciones y creencias sobre adolescentes infractores a la ley",
+  "resumen": "Una tesis de grado sobre qué piensan los estudiantes avanzados de Psicología acerca de problemáticas sociales e institucionales vinculadas a adolescentes infractores a la ley. Es anónima y voluntaria.",
+  "area": "Psicología jurídica",
+  "universidad": "uba",
+  "unidad_academica": "Facultad de Psicología",
+  "aval": {
+    "tipo": "tesis",
+    "nivel": "Tesis de grado",
+    "carrera": "Licenciatura en Psicología"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Estudiantes de la Licenciatura en Psicología de la UBA con más del 75% de las materias aprobadas",
+    "edad_min": 18,
+    "edad_max": null,
+    "requisitos": []
+  },
+  "modalidad": "online",
+  "alcance": "Estudiantes de Psicología UBA",
+  "duracion_minutos": 10,
+  "fecha_publicacion": "2026-11-03",
+  "fecha_cierre": null,
+  "enlace": "https://docs.google.com/forms/d/e/1FAIpQLSduKZH33C8DIqLMhTRHtTHB3BVt9QG0orHN2ZvkmTml0EH2mg/viewform",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Datos sociodemográficos (el formulario detalla cuáles)"
+  ],
+  "temas_sensibles": [],
+  "devolucion": "El formulario no lo indica.",
+  "escalas_usadas": [],
+  "origen": "Tesis e investigaciones del EDI"
+}

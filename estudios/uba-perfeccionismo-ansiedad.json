@@ -1,0 +1,44 @@
+{
+  "id": "uba-perfeccionismo-ansiedad",
+  "titulo": "Perfeccionismo y ansiedad generalizada en estudiantes de Psicología UBA",
+  "resumen": "Una tesis de grado que estudia la relación entre el perfeccionismo y la ansiedad generalizada en estudiantes de la Licenciatura en Psicología de la UBA. No pide nombre ni correo.",
+  "area": "Psicología clínica",
+  "universidad": "uba",
+  "unidad_academica": "Facultad de Psicología",
+  "aval": {
+    "tipo": "tesis",
+    "nivel": "Tesis de grado",
+    "carrera": "Licenciatura en Psicología"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Estudiantes regulares de la Licenciatura en Psicología de la UBA, de primer año a tesis pendiente",
+    "edad_min": 18,
+    "edad_max": null,
+    "requisitos": [
+      "Vivir en CABA o el AMBA"
+    ]
+  },
+  "modalidad": "online",
+  "alcance": "CABA y AMBA",
+  "duracion_minutos": 10,
+  "fecha_publicacion": "2026-08-25",
+  "fecha_cierre": null,
+  "enlace": "https://docs.google.com/forms/d/e/1FAIpQLSeAyw3bAndLWO8bmk4YNb2voEKyGAz52IEnSa_qvXOPT8m2-w/viewform",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Edad",
+    "Género",
+    "Estado civil",
+    "Lugar de residencia",
+    "Año de ingreso a la carrera",
+    "Materias aprobadas",
+    "Promedio"
+  ],
+  "temas_sensibles": [
+    "Ansiedad"
+  ],
+  "devolucion": "El formulario no lo indica.",
+  "escalas_usadas": [],
+  "origen": "Tesis e investigaciones del EDI"
+}

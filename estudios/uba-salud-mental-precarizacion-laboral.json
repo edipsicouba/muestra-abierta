@@ -1,0 +1,38 @@
+{
+  "id": "uba-salud-mental-precarizacion-laboral",
+  "titulo": "Salud mental y precarización laboral",
+  "resumen": "Una tesis de grado sobre cómo la precarización del trabajo afecta la salud mental y el bienestar que perciben las personas adultas que trabajan. Es anónima y voluntaria.",
+  "area": "Psicología del trabajo",
+  "universidad": "uba",
+  "unidad_academica": "Facultad de Psicología",
+  "aval": {
+    "tipo": "tesis",
+    "nivel": "Tesis de grado",
+    "carrera": "Licenciatura en Psicología"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Personas de 18 a 65 años que trabajen, con al menos 6 meses en su trabajo actual",
+    "edad_min": 18,
+    "edad_max": 65,
+    "requisitos": [
+      "Vivir o trabajar en CABA o el Gran Buenos Aires"
+    ]
+  },
+  "modalidad": "online",
+  "alcance": "CABA y GBA",
+  "duracion_minutos": null,
+  "fecha_publicacion": "2026-09-07",
+  "fecha_cierre": null,
+  "enlace": "https://forms.gle/GAzAdJuVbEDStKCP6",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Datos sociodemográficos (el formulario detalla cuáles)"
+  ],
+  "temas_sensibles": [
+    "Salud mental"
+  ],
+  "devolucion": "El formulario no lo indica.",
+  "escalas_usadas": [],
+  "origen": "Tesis e investigaciones del EDI"
+}

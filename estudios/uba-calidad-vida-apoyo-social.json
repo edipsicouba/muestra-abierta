@@ -1,0 +1,38 @@
+{
+  "id": "uba-calidad-vida-apoyo-social",
+  "titulo": "Calidad de vida y apoyo social percibido en adultos jóvenes y mayores del AMBA",
+  "resumen": "Una tesis de grado sobre cómo se relacionan la calidad de vida y el apoyo social que las personas sienten que tienen, en adultos jóvenes y en personas mayores del Área Metropolitana de Buenos Aires. Es anónima y voluntaria.",
+  "area": "Psicología de la salud",
+  "universidad": "uba",
+  "unidad_academica": "Facultad de Psicología",
+  "aval": {
+    "tipo": "tesis",
+    "nivel": "Tesis de grado",
+    "carrera": "Licenciatura en Psicología"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Personas de 21 a 40 años, o de 65 años o más, que vivan en el AMBA",
+    "edad_min": 21,
+    "edad_max": null,
+    "requisitos": [
+      "Tener entre 21 y 40 años, o 65 o más",
+      "Ser argentino o argentina",
+      "Vivir en el AMBA"
+    ]
+  },
+  "modalidad": "online",
+  "alcance": "AMBA",
+  "duracion_minutos": 15,
+  "fecha_publicacion": "2026-09-05",
+  "fecha_cierre": null,
+  "enlace": "https://docs.google.com/forms/d/e/1FAIpQLSdFwT-yNFKwI_T4h8q6jr3PWXUnueNPFYwoF-cK2PVtscLYig/viewform",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Datos sociodemográficos (el formulario detalla cuáles)"
+  ],
+  "temas_sensibles": [],
+  "devolucion": "El formulario no lo indica.",
+  "escalas_usadas": [],
+  "origen": "Tesis e investigaciones del EDI"
+}

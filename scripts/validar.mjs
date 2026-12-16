@@ -34,7 +34,7 @@ const camposEstudio = [
   "id", "ejemplo", "titulo", "resumen", "area", "universidad", "unidad_academica", "responsable",
   "aval", "consentimiento_informado", "poblacion", "modalidad", "alcance", "duracion_minutos", "fecha_publicacion",
   "fecha_cierre", "enlace", "plataforma_formulario", "datos_que_pide", "temas_sensibles",
-  "devolucion", "escalas_usadas",
+  "devolucion", "escalas_usadas", "origen",
 ];
 
 for (const archivo of readdirSync(join(raiz, "estudios")).filter((f) => f.endsWith(".json") && !f.startsWith("_"))) {
@@ -50,16 +50,22 @@ for (const archivo of readdirSync(join(raiz, "estudios")).filter((f) => f.endsWi
   }
   if (texto(e.titulo) && e.titulo.length > 90) mal(`el título tiene más de 90 caracteres`);
   if (texto(e.resumen) && e.resumen.length > 400) mal(`el resumen tiene más de 400 caracteres`);
-  if (!idsUniversidades.has(e.universidad)) mal(`la universidad "${e.universidad}" no está en universidades/universidades.json`);
-  if (!texto(e.responsable?.nombre)) mal(`falta el nombre de la persona responsable`);
-  if (!esCorreo(e.responsable?.contacto)) mal(`el contacto de la persona responsable tiene que ser un correo`);
+  if (e.universidad != null && !idsUniversidades.has(e.universidad)) mal(`la universidad "${e.universidad}" no está en universidades/universidades.json`);
+  // El responsable es opcional: los estudios que llegan por "Tesis e investigaciones" del EDI
+  // se publican sin nombre ni correo, y las consultas van por el formulario del equipo.
+  if (e.responsable != null) {
+    if (!texto(e.responsable.nombre)) mal(`falta el nombre de la persona responsable`);
+    if (!esCorreo(e.responsable.contacto)) mal(`el contacto de la persona responsable tiene que ser un correo`);
+  }
   if (e.aval?.tipo === "comite") {
     if (!texto(e.aval.nombre)) mal(`falta el nombre del comité de ética que aprobó el estudio`);
     if (!texto(e.aval.codigo)) mal(`falta el número o código de aprobación del comité de ética`);
   } else if (e.aval?.tipo === "catedra") {
     for (const c of ["materia", "catedra", "docente", "periodo"]) if (!texto(e.aval[c])) mal(`falta "${c}" en el aval de cátedra`);
+  } else if (e.aval?.tipo === "tesis") {
+    for (const c of ["nivel", "carrera"]) if (!texto(e.aval[c])) mal(`falta "${c}" en el aval de tesis`);
   } else {
-    mal(`"aval.tipo" tiene que ser "comite" (comité de ética) o "catedra" (trabajo práctico de una materia)`);
+    mal(`"aval.tipo" tiene que ser "comite" (comité de ética), "catedra" (trabajo práctico) o "tesis" (tesis o investigación de grado)`);
   }
   if (e.consentimiento_informado !== true) mal(`el formulario tiene que empezar con el consentimiento informado ("consentimiento_informado": true)`);
   if (!texto(e.poblacion?.descripcion)) mal(`falta describir a quién busca el estudio`);
@@ -70,9 +76,9 @@ for (const archivo of readdirSync(join(raiz, "estudios")).filter((f) => f.endsWi
     mal(`"edad_max" tiene que ser un número mayor que "edad_min", o null`);
   }
   if (!["online", "presencial", "mixta"].includes(e.modalidad)) mal(`"modalidad" tiene que ser online, presencial o mixta`);
-  if (!Number.isInteger(e.duracion_minutos) || e.duracion_minutos < 1 || e.duracion_minutos > 180) mal(`"duracion_minutos" tiene que ser un número entre 1 y 180`);
+  if (e.duracion_minutos != null && (!Number.isInteger(e.duracion_minutos) || e.duracion_minutos < 1 || e.duracion_minutos > 180)) mal(`"duracion_minutos" tiene que ser un número entre 1 y 180, o null si el formulario no lo dice`);
   if (!esFecha(e.fecha_publicacion)) mal(`"fecha_publicacion" va como AAAA-MM-DD`);
-  if (!esFecha(e.fecha_cierre)) mal(`"fecha_cierre" va como AAAA-MM-DD`);
+  if (e.fecha_cierre != null && !esFecha(e.fecha_cierre)) mal(`"fecha_cierre" va como AAAA-MM-DD, o null si cierra cuando el equipo cierre el formulario`);
   if (esFecha(e.fecha_publicacion) && esFecha(e.fecha_cierre) && e.fecha_cierre < e.fecha_publicacion) mal(`la fecha de cierre es anterior a la de publicación`);
   if (!esHttps(e.enlace)) mal(`el enlace al formulario tiene que empezar con https://`);
   if (!Array.isArray(e.datos_que_pide) || e.datos_que_pide.length === 0) mal(`"datos_que_pide" tiene que listar qué datos personales pide el formulario`);

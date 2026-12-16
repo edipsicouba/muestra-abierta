@@ -1,0 +1,36 @@
+{
+  "id": "uba-personalidad-sintomas-rendimiento",
+  "titulo": "Rasgos de personalidad, síntomas psicológicos y rendimiento académico",
+  "resumen": "Una tesis de grado que busca la relación entre rasgos de personalidad, síntomas psicopatológicos y rendimiento académico en estudiantes de Psicología de la UBA. Las respuestas son anónimas.",
+  "area": "Psicología de la personalidad",
+  "universidad": "uba",
+  "unidad_academica": "Facultad de Psicología",
+  "aval": {
+    "tipo": "tesis",
+    "nivel": "Tesis de grado",
+    "carrera": "Licenciatura en Psicología"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Estudiantes de la Licenciatura en Psicología de la UBA",
+    "edad_min": 18,
+    "edad_max": null,
+    "requisitos": []
+  },
+  "modalidad": "online",
+  "alcance": "Estudiantes de Psicología UBA",
+  "duracion_minutos": 15,
+  "fecha_publicacion": "2026-09-16",
+  "fecha_cierre": null,
+  "enlace": "https://docs.google.com/forms/d/e/1FAIpQLSdmN7wAsqwpCJWfs42T47MAthsCJadW-yHKd1-MwKkzwsODow/viewform",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Datos sociodemográficos (el formulario detalla cuáles)"
+  ],
+  "temas_sensibles": [
+    "Síntomas psicológicos"
+  ],
+  "devolucion": "El formulario no lo indica.",
+  "escalas_usadas": [],
+  "origen": "Tesis e investigaciones del EDI"
+}

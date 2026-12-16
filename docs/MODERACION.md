@@ -32,3 +32,23 @@ Cualquier persona puede reportar un estudio con el formulario **Reportar un prob
 ## Quién modera
 
 A definir. La idea es un equipo chico con personas de más de una universidad, con permiso para aceptar pull requests en `estudios/`.
+
+## Estudios que llegan por "Tesis e investigaciones" del EDI
+
+Quienes hacen su tesis o una investigación en Psicología UBA se anotan en el formulario del EDI
+"Nos ayudamos con la tesis y las investigaciones" (https://forms.gle/6o465GcKaYqMpjhj8).
+Las respuestas quedan en una planilla del Drive del EDI que tiene datos personales
+(DNI, fecha de nacimiento, celular y correo). Esa planilla nunca se publica ni se copia al repositorio.
+
+Para pasar una inscripción a Muestra Abierta:
+
+1. Abrí el enlace del formulario. Si dice que ya no acepta respuestas, o no está publicado, no se carga.
+2. Si en "Forms o contacto" dejaron solo un teléfono o un correo, no se carga: no se publican contactos personales.
+3. Armá la ficha con `"aval": {"tipo": "tesis", "nivel": "Tesis de grado", "carrera": "..."}`,
+   `"origen": "Tesis e investigaciones del EDI"` y sin `responsable`.
+   Título, resumen, población y duración salen de lo que dice el formulario y la inscripción.
+4. Si el formulario muestra un título neutro (por ejemplo, para no anticipar lo que se mide), usá ese título y no el de la tesis.
+5. Si no dice cuándo cierra, `"fecha_cierre": null`; si no dice cuánto tarda, `"duracion_minutos": null`.
+6. Revisá cada tanto los enlaces publicados y sacá los que ya cerraron.
+
+Por ahora no se cargan estudios que buscan menores de 18 años.

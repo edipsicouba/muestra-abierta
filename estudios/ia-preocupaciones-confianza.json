@@ -1,0 +1,34 @@
+{
+  "id": "ia-preocupaciones-confianza",
+  "titulo": "Preocupaciones y confianza en la Inteligencia Artificial",
+  "resumen": "Una encuesta sobre qué preocupa y cuánto se confía en los sistemas de inteligencia artificial generativa en la vida universitaria. La participación es anónima y voluntaria, y no hay respuestas correctas ni incorrectas.",
+  "area": "Psicología y tecnología",
+  "universidad": null,
+  "unidad_academica": "Licenciatura en Psicología",
+  "aval": {
+    "tipo": "tesis",
+    "nivel": "Investigación de grado",
+    "carrera": "Licenciatura en Psicología"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Estudiantes o personas graduadas de cualquier universidad que vivan en Argentina",
+    "edad_min": 18,
+    "edad_max": null,
+    "requisitos": []
+  },
+  "modalidad": "online",
+  "alcance": "Todo el país",
+  "duracion_minutos": null,
+  "fecha_publicacion": "2026-09-17",
+  "fecha_cierre": null,
+  "enlace": "https://tinyurl.com/escalas-ia",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Datos sociodemográficos (el formulario detalla cuáles)"
+  ],
+  "temas_sensibles": [],
+  "devolucion": "El formulario no lo indica.",
+  "escalas_usadas": [],
+  "origen": "Tesis e investigaciones del EDI"
+}

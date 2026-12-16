@@ -1,0 +1,36 @@
+{
+  "id": "uba-redes-imagen-corporal-autoestima",
+  "titulo": "Redes sociales, imagen corporal y autoestima",
+  "resumen": "Un estudio de Psicología de la UBA sobre cómo el uso de redes sociales visuales, como Instagram y TikTok, se relaciona con la imagen corporal y la autoestima. Es 100% anónima.",
+  "area": "Psicología y tecnología",
+  "universidad": "uba",
+  "unidad_academica": "Facultad de Psicología",
+  "aval": {
+    "tipo": "tesis",
+    "nivel": "Investigación de grado",
+    "carrera": "Licenciatura en Psicología"
+  },
+  "consentimiento_informado": true,
+  "poblacion": {
+    "descripcion": "Mujeres de 18 a 35 años que vivan en CABA o la provincia de Buenos Aires",
+    "edad_min": 18,
+    "edad_max": 35,
+    "requisitos": []
+  },
+  "modalidad": "online",
+  "alcance": "CABA y provincia de Buenos Aires",
+  "duracion_minutos": 10,
+  "fecha_publicacion": "2026-10-08",
+  "fecha_cierre": null,
+  "enlace": "https://docs.google.com/forms/d/e/1FAIpQLSeN2-rUrdvxsdqPPMy-2F-8v9F8p1LfvnfXs6QJ4w6sU1LY_w/viewform",
+  "plataforma_formulario": "Google Forms",
+  "datos_que_pide": [
+    "Datos sociodemográficos (el formulario detalla cuáles)"
+  ],
+  "temas_sensibles": [
+    "Imagen corporal"
+  ],
+  "devolucion": "El formulario no lo indica.",
+  "escalas_usadas": [],
+  "origen": "Tesis e investigaciones del EDI"
+}

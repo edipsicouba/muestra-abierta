@@ -11,6 +11,10 @@
   const dias = (s) => Math.round((fecha(s) - hoy) / 86400000);
   const larga = (s) => fecha(s).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" });
   const modalidad = { online: "Online", presencial: "Presencial", mixta: "Mixta" };
+  // Sin fecha de cierre: sigue abierto hasta que el equipo cierre su formulario.
+  const diasCierre = (e) => (e.fecha_cierre ? dias(e.fecha_cierre) : Infinity);
+  const nombreUni = (e) => (unis[e.universidad] || {}).nombre || "Universidad no indicada";
+  const siglaUni = (e) => (unis[e.universidad] || {}).sigla || e.universidad || "Universidad no indicada";
 
   // ---------- Vistas por #hash ----------
   const vistas = ["estudios", "escalas", "publicar", "como-funciona"];
@@ -34,6 +38,7 @@
   try { const g = JSON.parse(localStorage.getItem("ma-filtros") || "{}"); for (const i of ids) if (i in g) { const el = $("#" + i); if (el.type === "checkbox") el.checked = g[i]; else if ([...(el.options || [])].some((o) => o.value === g[i]) || el.tagName === "INPUT") el.value = g[i]; } } catch {}
 
   const chipCierre = (e) => {
+    if (!e.fecha_cierre) return `<span class="chip cierre">Abierto</span>`;
     const d = dias(e.fecha_cierre);
     if (d < 0) return `<span class="chip cerrado">Cerrado</span>`;
     if (d === 0) return `<span class="chip pronto">Cierra hoy</span>`;
@@ -43,20 +48,24 @@
 
   const avalTexto = (e) => e.aval.tipo === "catedra"
     ? `Trabajo práctico de ${esc(e.aval.materia)} (${esc(e.aval.catedra)}), a cargo de ${esc(e.aval.docente)}`
-    : `Aprobado por ${esc(e.aval.nombre)}`;
+    : e.aval.tipo === "tesis"
+      ? `${esc(e.aval.nivel)} de ${esc(e.aval.carrera)}`
+      : `Aprobado por ${esc(e.aval.nombre)}`;
+  const chipAval = (e) => e.aval.tipo === "catedra" ? `<span class="chip catedra">Trabajo práctico</span>`
+    : e.aval.tipo === "tesis" ? `<span class="chip catedra">Tesis</span>`
+    : `<span class="chip cierre">Comité de ética</span>`;
 
   const tarjeta = (e) => {
-    const u = unis[e.universidad];
     return `<article class="estudio">
-      <div class="inst">${esc(u ? u.sigla : e.universidad)} · ${esc(e.unidad_academica)}</div>
+      <div class="inst">${esc(siglaUni(e))} · ${esc(e.unidad_academica)}</div>
       <h3>${esc(e.titulo)}</h3>
       <p style="margin:0">${esc(e.resumen)}</p>
       <div class="chips">
-        <span class="chip">${esc(e.duracion_minutos)} min</span>
+        ${e.duracion_minutos ? `<span class="chip">${esc(e.duracion_minutos)} min</span>` : ""}
         <span class="chip">${esc(modalidad[e.modalidad] || e.modalidad)}</span>
         <span class="chip">${esc(e.alcance)}</span>
         ${chipCierre(e)}
-        ${e.aval.tipo === "catedra" ? `<span class="chip catedra">Trabajo práctico</span>` : `<span class="chip cierre">Comité de ética</span>`}
+        ${chipAval(e)}
         ${e.ejemplo ? `<span class="chip ej">Ejemplo</span>` : ""}
       </div>
       <p class="etica">${avalTexto(e)}</p>
@@ -69,7 +78,7 @@
     const area = $("#f-area").value, uni = $("#f-uni").value, mod = $("#f-mod").value, aval = $("#f-aval").value;
     const dur = Number($("#f-dur").value) || Infinity, orden = $("#f-orden").value, cerrados = $("#f-cerrados").checked;
     let r = D.estudios.filter((e) => {
-      if (!cerrados && dias(e.fecha_cierre) < 0) return false;
+      if (!cerrados && diasCierre(e) < 0) return false;
       if (dias(e.fecha_publicacion) > 0) return false;
       if (area && e.area !== area) return false;
       if (uni && e.universidad !== uni) return false;
@@ -83,8 +92,8 @@
       }
       return true;
     });
-    const cmp = { cierre: (a, b) => a.fecha_cierre.localeCompare(b.fecha_cierre), nuevos: (a, b) => b.fecha_publicacion.localeCompare(a.fecha_publicacion), cortos: (a, b) => a.duracion_minutos - b.duracion_minutos }[orden];
-    r.sort((a, b) => (dias(a.fecha_cierre) < 0) - (dias(b.fecha_cierre) < 0) || cmp(a, b));
+    const cmp = { cierre: (a, b) => (a.fecha_cierre || "9999").localeCompare(b.fecha_cierre || "9999") || b.fecha_publicacion.localeCompare(a.fecha_publicacion), nuevos: (a, b) => b.fecha_publicacion.localeCompare(a.fecha_publicacion), cortos: (a, b) => (a.duracion_minutos || 999) - (b.duracion_minutos || 999) }[orden];
+    r.sort((a, b) => (diasCierre(a) < 0) - (diasCierre(b) < 0) || cmp(a, b));
     $("#resultado").textContent = r.length === 1 ? "1 estudio" : `${r.length} estudios`;
     $("#lista").innerHTML = r.length ? r.map(tarjeta).join("") : `<div class="vacio"><b>No hay estudios con esos filtros.</b><br>Probá sacando alguno, o mirá también los cerrados.</div>`;
     guardar();
@@ -97,9 +106,8 @@
   const abrir = (id) => {
     const e = D.estudios.find((x) => x.id === id);
     if (!e) return;
-    const u = unis[e.universidad] || { nombre: e.universidad };
     const edad = e.poblacion.edad_max ? `De ${e.poblacion.edad_min} a ${e.poblacion.edad_max} años` : `Desde ${e.poblacion.edad_min} años`;
-    const cerrado = dias(e.fecha_cierre) < 0;
+    const cerrado = diasCierre(e) < 0;
     const sensible = (e.temas_sensibles || []).length > 0;
     const escalas = (e.escalas_usadas || []).map((s) => escalasPorId[s]).filter(Boolean);
     const reportar = D.repo ? `<a class="btn sec" href="${esc(D.repo)}/issues/new?template=reportar.yml&title=${encodeURIComponent("Reporte: " + e.id)}">Reportar un problema</a>` : "";
@@ -109,16 +117,16 @@
         ? `<button class="btn principal" disabled>Enlace de ejemplo</button>`
         : `<a class="btn principal" href="${esc(e.enlace)}" rel="noopener noreferrer" target="_blank">Ir al formulario</a>`;
     dlg.innerHTML = `
-      <div class="dlg-cab"><div style="font-weight:700;font-size:14px">${esc(u.nombre)} · ${esc(e.unidad_academica)}</div><h3 id="d-titulo">${esc(e.titulo)}</h3></div>
+      <div class="dlg-cab"><div style="font-weight:700;font-size:14px">${esc(nombreUni(e))} · ${esc(e.unidad_academica)}</div><h3 id="d-titulo">${esc(e.titulo)}</h3></div>
       <div class="dlg-cuerpo">
         ${e.ejemplo ? `<div class="nota">Este estudio es inventado: sirve para mostrar cómo se vería uno real.</div>` : ""}
         <p>${esc(e.resumen)}</p>
         <dl>
           <dt>A quién busca</dt><dd>${esc(e.poblacion.descripcion)}. ${esc(edad)}.${e.poblacion.requisitos?.length ? " " + e.poblacion.requisitos.map(esc).join(". ") + "." : ""}</dd>
-          <dt>Duración</dt><dd>Unos ${esc(e.duracion_minutos)} minutos · ${esc(modalidad[e.modalidad] || e.modalidad)} · ${esc(e.alcance)}</dd>
-          <dt>Cierra</dt><dd>${esc(larga(e.fecha_cierre))}</dd>
-          <dt>Aval</dt><dd>${e.aval.tipo === "catedra" ? `Trabajo práctico de ${esc(e.aval.materia)}, ${esc(e.aval.catedra)}<br><span style="color:var(--suave)">Docente a cargo: ${esc(e.aval.docente)} · ${esc(e.aval.periodo)}</span>` : `${esc(e.aval.nombre)}<br><span style="color:var(--suave)">${esc(e.aval.codigo)}</span>`}</dd>
-          <dt>Responsable</dt><dd>${esc(e.responsable.nombre)}, ${esc(e.responsable.rol)}<br><span style="color:var(--suave)">${esc(e.responsable.contacto)}</span></dd>
+          <dt>Duración</dt><dd>${e.duracion_minutos ? `Unos ${esc(e.duracion_minutos)} minutos` : "El formulario no lo indica"} · ${esc(modalidad[e.modalidad] || e.modalidad)} · ${esc(e.alcance)}</dd>
+          <dt>Cierra</dt><dd>${e.fecha_cierre ? esc(larga(e.fecha_cierre)) : "Cuando el equipo cierre su formulario"}</dd>
+          <dt>Aval</dt><dd>${e.aval.tipo === "catedra" ? `Trabajo práctico de ${esc(e.aval.materia)}, ${esc(e.aval.catedra)}<br><span style="color:var(--suave)">Docente a cargo: ${esc(e.aval.docente)} · ${esc(e.aval.periodo)}</span>` : e.aval.tipo === "tesis" ? `${esc(e.aval.nivel)} de ${esc(e.aval.carrera)}${e.origen ? `<br><span style="color:var(--suave)">Inscripto en ${esc(e.origen)}</span>` : ""}` : `${esc(e.aval.nombre)}<br><span style="color:var(--suave)">${esc(e.aval.codigo)}</span>`}</dd>
+          <dt>Responsable</dt><dd>${e.responsable ? `${esc(e.responsable.nombre)}, ${esc(e.responsable.rol)}<br><span style="color:var(--suave)">${esc(e.responsable.contacto)}</span>` : "Para consultas, usá el contacto que da el formulario"}</dd>
           <dt>Datos que te pide</dt><dd>${e.datos_que_pide.map(esc).join(", ")}</dd>
           <dt>Formulario en</dt><dd>${esc(e.plataforma_formulario)}</dd>
           <dt>Resultados</dt><dd>${esc(e.devolucion)}</dd>

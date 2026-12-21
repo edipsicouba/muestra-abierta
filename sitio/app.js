@@ -156,7 +156,7 @@
           <dt>Resultados</dt><dd>${esc(e.devolucion)}</dd>
         </dl>
         <div class="nota ayuda">Al tocar el botón vas al formulario del equipo. Muestra Abierta no ve ni guarda lo que respondas. Leé el consentimiento informado antes de empezar.</div>
-        ${cerrado ? "" : `<div class="nota difundir"><b>¿Conocés a alguien que cumpla con el perfil?</b> Compartí este estudio en los grupos de tu cursada, tu agrupación o tus redes. Así llega a más gente.<div class="acciones">${botonesCompartir(e)}</div></div>`}
+        ${cerrado ? "" : `<div class="nota difundir"><b>¿Conocés a alguien que cumpla con el perfil?</b> Compartí este estudio en los grupos de tu cursada o en tus redes. Así llega a más gente.<div class="acciones">${botonesCompartir(e)}</div></div>`}
         ${sensible ? `<div class="nota ayuda">Este estudio pregunta sobre ${e.temas_sensibles.map(esc).join(", ").toLowerCase()}. Si en algún momento te sentís mal, podés dejar de responder. La Línea de Salud Mental de la Nación atiende gratis las 24 horas al 0800-999-0091.</div>` : ""}
       </div>
       <div class="dlg-pie">${reportar}<button class="btn sec" data-cerrar>Cerrar</button>${participar}</div>`;

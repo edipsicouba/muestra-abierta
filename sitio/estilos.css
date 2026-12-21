@@ -1,15 +1,15 @@
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#ffffff,#170f1c);
-  --ink:light-dark(#1e1424,#f4eef7);
-  --suave:light-dark(#5b4f63,#c7bccd);
-  --panel:light-dark(#f7f2fa,#22182a);
-  --linea:light-dark(#e4d9ea,#3a2c44);
+  --bg:light-dark(#ffffff,#2e2536);
+  --ink:light-dark(#1e1424,#fbf8fc);
+  --suave:light-dark(#5b4f63,#e0d6e6);
+  --panel:light-dark(#f7f2fa,#3b3145);
+  --linea:light-dark(#e4d9ea,#5a4c66);
   --naranja:#ff6600;
   --rojizo:#ff4500;
   --naranja-texto:light-dark(#bf4500,#ff8a4c);
   --morado:light-dark(#6b2fa3,#c9a6f0);
-  --morado-fondo:light-dark(#efe5f8,#33224a);
+  --morado-fondo:light-dark(#efe5f8,#4b3a60);
   --sobre-naranja:#ffffff;
 }
 :root[data-theme=light]{color-scheme:light}

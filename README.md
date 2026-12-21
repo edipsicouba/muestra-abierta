@@ -1,6 +1,6 @@
 # Muestra Abierta
 
-> Nombre provisorio. Un proyecto del EDI, Psicología UBA, abierto a cualquier universidad del país.
+> Un proyecto del EDI, Psicología UBA, abierto a cualquier universidad del país.
 
 Un listado abierto de investigaciones y trabajos prácticos de universidades argentinas que buscan participantes. Cada estudio muestra su aval (un comité de ética, o la materia y docente si es un trabajo práctico) y quién lo dirige, y lleva al formulario del propio equipo. **La plataforma no guarda respuestas ni datos de quienes participan.**
 
@@ -33,8 +33,6 @@ node scripts/construir.mjs --un-archivo # arma dist/muestra-abierta.html, todo e
 ```
 
 Cada pull request pasa por `validar.mjs` automáticamente. Cuando se acepta, moderación arma la página y la sube a la web del EDI (edipsicouba.net.ar/muestra-abierta).
-
-Para sumarla a la web del EDI como una sección más, alcanza con subir `dist/muestra-abierta.html` (o la carpeta `sitio/` ya construida) a una carpeta del hosting. Variables opcionales al construir: `REPO_URL` (enlace al repositorio) y `CORREO_MODERACION` (a dónde mandar fichas quien no usa GitHub).
 
 ## Cómo colaborar
 

@@ -13,4 +13,4 @@ Los programas que apoyan proyectos abiertos (por ejemplo, Claude for Open Source
 ## Publicar
 
 - El sitio vive en la web del EDI: después de aceptar cambios, correr `REPO_URL=https://github.com/edipsicouba/muestra-abierta node scripts/construir.mjs --un-archivo` y subir `dist/muestra-abierta.html` como `index.html` a `public_html/muestra-abierta/`. Los estudios vencidos pasan a cerrados solos, porque la página compara la fecha de cierre con el día de hoy.
-- Para sumarlo a la web del EDI como una sección, se sube `dist/muestra-abierta.html`, que se genera con `node scripts/construir.mjs --un-archivo`.
+- También se puede subir la carpeta `sitio/` ya construida en lugar del archivo único. Variables opcionales al construir: `REPO_URL` (enlace al repositorio, activa "Reportar un problema" y el enlace a la carpeta estudios) y `CORREO_MODERACION` (a dónde mandar fichas quien no usa GitHub).

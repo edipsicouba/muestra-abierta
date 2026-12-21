@@ -1,6 +1,6 @@
 # Código de conducta
 
-Muestra Abierta reúne a estudiantes, docentes, equipos de investigación y agrupaciones de distintas universidades y espacios. Queremos que participar sea una experiencia buena para cualquier persona, sin importar su edad, cuerpo, discapacidad, etnia, identidad o expresión de género, nivel de experiencia, nacionalidad, apariencia, religión, orientación sexual, posición política o universidad.
+Muestra Abierta reúne a estudiantes, docentes y equipos de investigación de distintas universidades. Queremos que participar sea una experiencia buena para cualquier persona, sin importar su edad, cuerpo, discapacidad, etnia, identidad o expresión de género, nivel de experiencia, nacionalidad, apariencia, religión, orientación sexual, posición política o universidad.
 
 ## Lo que esperamos
 

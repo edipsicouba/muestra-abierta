@@ -3,7 +3,6 @@
   const $ = (s) => document.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const unis = Object.fromEntries(D.universidades.map((u) => [u.id, u]));
-  const escalasPorId = Object.fromEntries(D.escalas.map((s) => [s.id, s]));
 
   // Fechas en hora local: "2027-03-31" no se lee como UTC.
   const fecha = (s) => { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); };
@@ -15,11 +14,33 @@
   const diasCierre = (e) => (e.fecha_cierre ? dias(e.fecha_cierre) : Infinity);
   const nombreUni = (e) => (unis[e.universidad] || {}).nombre || "Universidad no indicada";
   const siglaUni = (e) => (unis[e.universidad] || {}).sigla || e.universidad || "Universidad no indicada";
+  const conFacultad = (u, e) => (e.facultad ? `${u} · ${e.facultad}` : u);
+
+  // ---------- Compartir ----------
+  const base = location.href.split("#")[0];
+  const enlaceEstudio = (e) => `${base}#estudio=${encodeURIComponent(e.id)}`;
+  const textoCompartir = (e) => e
+    ? `${e.titulo}. Busca participantes: ${e.poblacion.descripcion}. Podés sumarte desde Muestra Abierta:`
+    : "Muestra Abierta reúne tesis e investigaciones universitarias que buscan participantes. Sumate a responder y ayudá a que más estudios completen su muestra:";
+  const botonesCompartir = (e) => {
+    const url = e ? enlaceEstudio(e) : base;
+    const wa = `https://wa.me/?text=${encodeURIComponent(textoCompartir(e) + " " + url)}`;
+    return `<button class="btn sec" type="button" data-compartir="${e ? esc(e.id) : ""}">Compartir</button><a class="btn sec" href="${esc(wa)}" rel="noopener noreferrer" target="_blank">Mandar por WhatsApp</a>`;
+  };
+  const compartir = async (b, e) => {
+    const url = e ? enlaceEstudio(e) : base, text = textoCompartir(e);
+    if (navigator.share) { try { await navigator.share({ title: e ? e.titulo : "Muestra Abierta", text, url }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
+    const viejo = b.textContent;
+    try { await navigator.clipboard.writeText(`${text} ${url}`); b.textContent = "Enlace copiado"; }
+    catch { b.textContent = "No se pudo copiar"; }
+    setTimeout(() => (b.textContent = viejo), 2500);
+  };
 
   // ---------- Vistas por #hash ----------
-  const vistas = ["estudios", "escalas", "publicar", "como-funciona"];
+  const vistas = ["estudios", "publicar", "como-funciona"];
   const mostrar = () => {
-    const v = vistas.includes(location.hash.slice(1)) ? location.hash.slice(1) : "estudios";
+    const h = location.hash.slice(1);
+    const v = vistas.includes(h) ? h : "estudios";
     for (const s of document.querySelectorAll("[data-vista]")) s.hidden = s.dataset.vista !== v;
     for (const a of document.querySelectorAll("nav.menu a")) { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
   };
@@ -33,7 +54,10 @@
   $("#f-uni").insertAdjacentHTML("beforeend", unisUsadas.map((u) => `<option value="${esc(u.id)}">${esc(u.sigla)} · ${esc(u.nombre)}</option>`).join(""));
   if (D.estudios.some((e) => e.ejemplo)) $("#aviso-ejemplo").hidden = false;
 
-  const ids = ["q", "f-area", "f-uni", "f-aval", "f-mod", "f-dur", "f-orden", "f-cerrados"];
+  const facultades = [...new Set(D.estudios.map((e) => e.facultad).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+  $("#f-fac").insertAdjacentHTML("beforeend", facultades.map((f) => `<option>${esc(f)}</option>`).join(""));
+
+  const ids = ["q", "f-area", "f-uni", "f-fac", "f-aval", "f-mod", "f-dur", "f-orden", "f-cerrados"];
   const guardar = () => { try { localStorage.setItem("ma-filtros", JSON.stringify(Object.fromEntries(ids.map((i) => { const el = $("#" + i); return [i, el.type === "checkbox" ? el.checked : el.value]; })))); } catch {} };
   try { const g = JSON.parse(localStorage.getItem("ma-filtros") || "{}"); for (const i of ids) if (i in g) { const el = $("#" + i); if (el.type === "checkbox") el.checked = g[i]; else if ([...(el.options || [])].some((o) => o.value === g[i]) || el.tagName === "INPUT") el.value = g[i]; } } catch {}
 
@@ -57,7 +81,7 @@
 
   const tarjeta = (e) => {
     return `<article class="estudio">
-      <div class="inst">${esc(siglaUni(e))} · ${esc(e.unidad_academica)}</div>
+      <div class="inst">${esc(conFacultad(siglaUni(e), e))}</div>
       <h3>${esc(e.titulo)}</h3>
       <p style="margin:0">${esc(e.resumen)}</p>
       <div class="chips">
@@ -69,25 +93,26 @@
         ${e.ejemplo ? `<span class="chip ej">Ejemplo</span>` : ""}
       </div>
       <p class="etica">${avalTexto(e)}</p>
-      <div class="pie"><button class="btn principal" data-ver="${esc(e.id)}">Ver y participar</button></div>
+      <div class="pie"><button class="btn principal" data-ver="${esc(e.id)}">Ver y participar</button><button class="btn sec" type="button" data-compartir="${esc(e.id)}">Compartir</button></div>
     </article>`;
   };
 
   const dibujar = () => {
     const q = $("#q").value.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
-    const area = $("#f-area").value, uni = $("#f-uni").value, mod = $("#f-mod").value, aval = $("#f-aval").value;
+    const area = $("#f-area").value, uni = $("#f-uni").value, fac = $("#f-fac").value, mod = $("#f-mod").value, aval = $("#f-aval").value;
     const dur = Number($("#f-dur").value) || Infinity, orden = $("#f-orden").value, cerrados = $("#f-cerrados").checked;
     let r = D.estudios.filter((e) => {
       if (!cerrados && diasCierre(e) < 0) return false;
       if (dias(e.fecha_publicacion) > 0) return false;
       if (area && e.area !== area) return false;
       if (uni && e.universidad !== uni) return false;
+      if (fac && e.facultad !== fac) return false;
       if (mod && e.modalidad !== mod) return false;
       if (aval && e.aval.tipo !== aval) return false;
       if (e.duracion_minutos > dur) return false;
       if (q) {
         const u = unis[e.universidad] || {};
-        const t = [e.titulo, e.resumen, e.area, e.unidad_academica, u.nombre, u.sigla, e.poblacion.descripcion].join(" ").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+        const t = [e.titulo, e.resumen, e.area, e.facultad, u.nombre, u.sigla, e.poblacion.descripcion].join(" ").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
         if (!q.split(/\s+/).every((p) => t.includes(p))) return false;
       }
       return true;
@@ -109,7 +134,6 @@
     const edad = e.poblacion.edad_max ? `De ${e.poblacion.edad_min} a ${e.poblacion.edad_max} años` : `Desde ${e.poblacion.edad_min} años`;
     const cerrado = diasCierre(e) < 0;
     const sensible = (e.temas_sensibles || []).length > 0;
-    const escalas = (e.escalas_usadas || []).map((s) => escalasPorId[s]).filter(Boolean);
     const reportar = D.repo ? `<a class="btn sec" href="${esc(D.repo)}/issues/new?template=reportar.yml&title=${encodeURIComponent("Reporte: " + e.id)}">Reportar un problema</a>` : "";
     const participar = cerrado
       ? `<button class="btn principal" disabled>Este estudio ya cerró</button>`
@@ -117,7 +141,7 @@
         ? `<button class="btn principal" disabled>Enlace de ejemplo</button>`
         : `<a class="btn principal" href="${esc(e.enlace)}" rel="noopener noreferrer" target="_blank">Ir al formulario</a>`;
     dlg.innerHTML = `
-      <div class="dlg-cab"><div style="font-weight:700;font-size:14px">${esc(nombreUni(e))} · ${esc(e.unidad_academica)}</div><h3 id="d-titulo">${esc(e.titulo)}</h3></div>
+      <div class="dlg-cab"><div style="font-weight:700;font-size:14px">${esc(conFacultad(nombreUni(e), e))}</div><h3 id="d-titulo">${esc(e.titulo)}</h3></div>
       <div class="dlg-cuerpo">
         ${e.ejemplo ? `<div class="nota">Este estudio es inventado: sirve para mostrar cómo se vería uno real.</div>` : ""}
         <p>${esc(e.resumen)}</p>
@@ -130,49 +154,26 @@
           <dt>Datos que te pide</dt><dd>${e.datos_que_pide.map(esc).join(", ")}</dd>
           <dt>Formulario en</dt><dd>${esc(e.plataforma_formulario)}</dd>
           <dt>Resultados</dt><dd>${esc(e.devolucion)}</dd>
-          ${escalas.length ? `<dt>Escalas que usa</dt><dd>${escalas.map((s) => `<a href="#escalas" data-cerrar>${esc(s.sigla)}</a>`).join(", ")}</dd>` : ""}
         </dl>
         <div class="nota ayuda">Al tocar el botón vas al formulario del equipo. Muestra Abierta no ve ni guarda lo que respondas. Leé el consentimiento informado antes de empezar.</div>
+        ${cerrado ? "" : `<div class="nota difundir"><b>¿Conocés a alguien que cumpla con el perfil?</b> Compartí este estudio en los grupos de tu cursada, tu agrupación o tus redes. Así llega a más gente.<div class="acciones">${botonesCompartir(e)}</div></div>`}
         ${sensible ? `<div class="nota ayuda">Este estudio pregunta sobre ${e.temas_sensibles.map(esc).join(", ").toLowerCase()}. Si en algún momento te sentís mal, podés dejar de responder. La Línea de Salud Mental de la Nación atiende gratis las 24 horas al 0800-999-0091.</div>` : ""}
       </div>
       <div class="dlg-pie">${reportar}<button class="btn sec" data-cerrar>Cerrar</button>${participar}</div>`;
     dlg.showModal();
   };
   $("#lista").addEventListener("click", (ev) => { const b = ev.target.closest("[data-ver]"); if (b) abrir(b.dataset.ver); });
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-compartir]");
+    if (!b) return;
+    compartir(b, D.estudios.find((x) => x.id === b.dataset.compartir) || null);
+  });
+  $("#difundir-acciones").innerHTML = botonesCompartir(null);
+  // Enlace directo a un estudio: #estudio=id abre su ficha.
+  const abrirDesdeHash = () => { const m = location.hash.match(/^#estudio=(.+)$/); if (m) abrir(decodeURIComponent(m[1])); };
+  addEventListener("hashchange", abrirDesdeHash);
+  abrirDesdeHash();
   dlg.addEventListener("click", (ev) => { if (ev.target === dlg || ev.target.closest("[data-cerrar]")) dlg.close(); });
-
-  // ---------- Escalas ----------
-  const colores = ["#6b2fa3", "#8a4fc0", "#ff6600", "#ff4500", "#b3261e"];
-  const barra = (s) => {
-    const c = s.puntuacion.cortes || [];
-    if (!c.length || c[0].subescala) return "";
-    const max = Math.max(...c.map((x) => x.hasta)), min = Math.min(...c.map((x) => x.desde));
-    const total = max - min + 1;
-    return `<div class="barra" role="img" aria-label="Puntos de corte de ${esc(s.sigla)}">${c.map((x, i) => `<span style="width:${((x.hasta - x.desde + 1) / total) * 100}%;background:${colores[Math.round(i * (colores.length - 1) / Math.max(c.length - 1, 1))]}" title="${esc(x.etiqueta)}">${esc(x.desde)}–${esc(x.hasta)}</span>`).join("")}</div>
-      <div style="font-size:13px">${c.map((x) => `<div><b>${esc(x.desde)} a ${esc(x.hasta)}:</b> ${esc(x.etiqueta)}</div>`).join("")}</div>`;
-  };
-  const tablaDass = (s) => {
-    const c = s.puntuacion.cortes || [];
-    if (!c.length || !c[0].subescala) return "";
-    return `<div class="tabla"><table><thead><tr><th></th><th>Normal</th><th>Leve</th><th>Mod.</th><th>Severo</th><th>Ext.</th></tr></thead><tbody>${c.map((x) => `<tr><th>${esc(x.subescala)}</th><td>${esc(x.normal)}</td><td>${esc(x.leve)}</td><td>${esc(x.moderado)}</td><td>${esc(x.severo)}</td><td>${esc(x.extremo)}</td></tr>`).join("")}</tbody></table></div>`;
-  };
-  $("#escalas").innerHTML = D.escalas.map((s) => `
-    <article class="escala" id="escala-${esc(s.id)}">
-      <div class="sigla">${esc(s.sigla)}</div>
-      <h3 style="margin-top:6px">${esc(s.nombre)}</h3>
-      <span class="lic">${esc(s.licencia.tipo)}</span>
-      <p class="datos">${esc(s.mide)} · ${esc(s.items)} ítems · unos ${esc(s.minutos)} min</p>
-      <p style="font-size:15px"><b>Respuestas:</b> ${esc(s.formato_respuesta)}</p>
-      <p style="font-size:15px"><b>Puntaje:</b> ${esc(s.puntuacion.rango)}. ${esc(s.puntuacion.como)}</p>
-      ${barra(s)}${tablaDass(s)}
-      ${s.puntuacion.notas ? `<p style="font-size:14px;margin-top:10px">${esc(s.puntuacion.notas)}</p>` : ""}
-      <details><summary>Licencia y fuentes</summary>
-        <p style="font-size:14px">${esc(s.licencia.detalle)} <a href="${esc(s.licencia.fuente)}" rel="noopener noreferrer" target="_blank">Ver la fuente</a>. Verificada el ${esc(larga(s.licencia.verificada_el))}.</p>
-        <p style="font-size:14px"><b>Original:</b> ${esc(s.original)}</p>
-        <p style="font-size:14px"><b>En español:</b> ${esc(s.version_es.referencia)}${s.version_es.doi ? ` <a href="https://doi.org/${esc(s.version_es.doi)}" rel="noopener noreferrer" target="_blank">doi.org/${esc(s.version_es.doi)}</a>` : ""}</p>
-      </details>
-      ${s.pendiente?.length ? `<p class="pend" style="margin-top:10px">Falta revisar: ${s.pendiente.map(esc).join(" ")}</p>` : ""}
-    </article>`).join("");
 
   // ---------- Publicar: armar la ficha ----------
   const copiar = async (b, texto) => {
@@ -193,7 +194,7 @@
     const emax = Number(v("c-emax")) || null;
     const id = [v("c-uni"), slug(v("c-titulo")) || "tema"].join("-");
     const f = {
-      id, titulo: v("c-titulo"), resumen: v("c-resumen"), area: v("c-area"), universidad: v("c-uni"), unidad_academica: v("c-unidad"),
+      id, titulo: v("c-titulo"), resumen: v("c-resumen"), area: v("c-area"), universidad: v("c-uni"), facultad: v("c-unidad"),
       responsable: { nombre: v("c-resp"), rol: v("c-rol"), contacto: v("c-mail") },
       aval: tipo === "catedra"
         ? { tipo, materia: v("c-materia"), catedra: v("c-catedra"), docente: v("c-docente"), periodo: v("c-periodo") }
@@ -208,7 +209,7 @@
     if (!f.titulo) faltan.push("el título");
     if (!f.resumen) faltan.push("el resumen");
     if (!f.area) faltan.push("el área");
-    if (!f.unidad_academica) faltan.push("la facultad o departamento");
+    if (!f.facultad) faltan.push("la facultad");
     if (tipo === "comite" && (!f.aval.nombre || !f.aval.codigo)) faltan.push("el comité de ética y su número de aprobación");
     if (tipo === "catedra" && (!f.aval.materia || !f.aval.catedra || !f.aval.docente || !f.aval.periodo)) faltan.push("materia, cátedra, docente y cuatrimestre");
     if (!f.responsable.nombre) faltan.push("quién es responsable");

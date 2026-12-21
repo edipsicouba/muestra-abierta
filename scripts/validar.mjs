@@ -31,7 +31,7 @@ const esHttps = (v) => typeof v === "string" && /^https:\/\/[^\s]+$/.test(v);
 const texto = (v) => typeof v === "string" && v.trim().length > 0;
 
 const camposEstudio = [
-  "id", "ejemplo", "titulo", "resumen", "area", "universidad", "unidad_academica", "responsable",
+  "id", "ejemplo", "titulo", "resumen", "area", "universidad", "facultad", "responsable",
   "aval", "consentimiento_informado", "poblacion", "modalidad", "alcance", "duracion_minutos", "fecha_publicacion",
   "fecha_cierre", "enlace", "plataforma_formulario", "datos_que_pide", "temas_sensibles",
   "devolucion", "escalas_usadas", "origen",
@@ -45,9 +45,12 @@ for (const archivo of readdirSync(join(raiz, "estudios")).filter((f) => f.endsWi
 
   if (e.id !== archivo.replace(/\.json$/, "")) mal(`el "id" tiene que ser igual al nombre del archivo (${archivo.replace(/\.json$/, "")})`);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.id || "")) mal(`el "id" va en minúsculas, sin tildes y con guiones`);
-  for (const c of ["titulo", "resumen", "area", "unidad_academica", "alcance", "plataforma_formulario", "devolucion"]) {
+  for (const c of ["titulo", "resumen", "area", "alcance", "plataforma_formulario", "devolucion"]) {
     if (!texto(e[c])) mal(`falta "${c}"`);
   }
+  // La facultad puede quedar en null si el formulario no la dice; si está, tiene que ser texto.
+  if (!("facultad" in e)) mal(`falta "facultad" (si no se sabe, va null)`);
+  else if (e.facultad !== null && !texto(e.facultad)) mal(`"facultad" tiene que ser un texto, o null si no se sabe`);
   if (texto(e.titulo) && e.titulo.length > 90) mal(`el título tiene más de 90 caracteres`);
   if (texto(e.resumen) && e.resumen.length > 400) mal(`el resumen tiene más de 400 caracteres`);
   if (e.universidad != null && !idsUniversidades.has(e.universidad)) mal(`la universidad "${e.universidad}" no está en universidades/universidades.json`);

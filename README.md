@@ -32,7 +32,7 @@ node scripts/construir.mjs              # genera sitio/datos.js
 node scripts/construir.mjs --un-archivo # arma dist/muestra-abierta.html, todo en un archivo
 ```
 
-Cada pull request pasa por `validar.mjs` automáticamente. Cuando se acepta, GitHub Pages publica la página nueva.
+Cada pull request pasa por `validar.mjs` automáticamente. Cuando se acepta, moderación arma la página y la sube a la web del EDI (edipsicouba.net.ar/muestra-abierta).
 
 Para sumarla a la web del EDI como una sección más, alcanza con subir `dist/muestra-abierta.html` (o la carpeta `sitio/` ya construida) a una carpeta del hosting. Variables opcionales al construir: `REPO_URL` (enlace al repositorio) y `CORREO_MODERACION` (a dónde mandar fichas quien no usa GitHub).
 

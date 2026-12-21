@@ -141,3 +141,5 @@ ol.subir li{margin-bottom:6px}
 
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.nota.difundir{border-left:6px solid var(--naranja)}
+.nota.difundir .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}

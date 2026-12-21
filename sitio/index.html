@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muestra Abierta</title>
-<meta name="claude:search" content="Listado abierto de investigaciones universitarias y trabajos prácticos que buscan participantes, con filtros por universidad, área, tipo de aval, modalidad y duración. Cada estudio muestra su aval y lleva al formulario del equipo. Incluye fichas de escalas psicológicas de uso libre, un formulario que arma la ficha para publicar y un pedido listo para una IA. Estética naranja y morada, tipografía Montserrat.">
+<meta name="claude:search" content="Listado abierto de investigaciones universitarias y trabajos prácticos que buscan participantes, con filtros por universidad, área, tipo de aval, modalidad y duración. Cada estudio muestra su aval y lleva al formulario del equipo. Incluye un formulario que arma la ficha para publicar, un pedido listo para una IA y botones para compartir cada estudio. Estética naranja y morada, tipografía Montserrat.">
 <meta name="description" content="Investigaciones de universidades argentinas que buscan participantes. La plataforma no guarda respuestas: cada estudio te lleva al formulario de su equipo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,6 @@
     </a>
     <nav class="menu" aria-label="Secciones">
       <a href="#estudios" data-v="estudios">Estudios</a>
-      <a href="#escalas" data-v="escalas">Escalas libres</a>
       <a href="#publicar" data-v="publicar">Publicar un estudio</a>
       <a href="#como-funciona" data-v="como-funciona">Cómo funciona</a>
     </nav>
@@ -35,7 +34,7 @@
         <h1>Investigaciones que buscan participantes</h1>
         <p class="bajada">Tesis, investigaciones y trabajos prácticos de universidades argentinas que buscan participantes.</p>
         <div class="buscador">
-          <input id="q" type="search" aria-label="Buscar estudios" placeholder="Buscar por tema, carrera o universidad" autocomplete="off">
+          <input id="q" type="search" aria-label="Buscar estudios" placeholder="Buscar por tema, carrera, facultad o universidad" autocomplete="off">
         </div>
         <span class="aviso-ejemplo" id="aviso-ejemplo" hidden>Los estudios que ves son inventados, para mostrar cómo se vería.</span>
       </div>
@@ -45,6 +44,7 @@
         <div class="filtros" role="group" aria-label="Filtros">
           <label for="f-area">Área<select id="f-area"><option value="">Todas</option></select></label>
           <label for="f-uni">Universidad<select id="f-uni"><option value="">Todas</option></select></label>
+          <label for="f-fac">Facultad<select id="f-fac"><option value="">Todas</option></select></label>
           <label for="f-aval">Aval<select id="f-aval"><option value="">Todos</option><option value="comite">Con comité de ética</option><option value="tesis">Tesis</option><option value="catedra">Trabajo práctico</option></select></label>
           <label for="f-mod">Modalidad<select id="f-mod"><option value="">Todas</option><option value="online">Online</option><option value="presencial">Presencial</option><option value="mixta">Mixta</option></select></label>
           <label for="f-dur">Duración<select id="f-dur"><option value="">Cualquiera</option><option value="10">Hasta 10 min</option><option value="20">Hasta 20 min</option><option value="45">Hasta 45 min</option></select></label>
@@ -53,21 +53,7 @@
         </div>
         <p class="resultado" id="resultado" aria-live="polite"></p>
         <div class="grilla" id="lista"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ESCALAS -->
-  <section id="v-escalas" data-vista="escalas" hidden>
-    <div class="band">
-      <div class="ancho">
-        <h2>Escalas de uso libre en español</h2>
-        <p style="max-width:70ch">Para armar encuestas sin pedir permisos ni pagar licencias. Cada ficha dice cómo se puntúa, con qué licencia se puede usar y de dónde sale. Antes de usar una, leé la fuente original.</p>
-        <div class="escalas" id="escalas"></div>
-        <div class="fuera">
-          <h3>Las que no están, y por qué</h3>
-          <p style="margin:0">Solo sumamos escalas cuya licencia permite reproducirlas libremente. Quedan afuera las que tienen derechos de autor o se venden, como el BDI-II, el STAI o el MULTI-30. Si conocés una escala libre que falte, podés sumarla con la guía para colaborar.</p>
-        </div>
+        <div class="nota difundir" style="margin-top:22px"><b>Ayudá a que estos estudios lleguen a más gente.</b> Compartí Muestra Abierta en los grupos de tu cursada, tu agrupación, tus redes y los espacios donde participes. Cada respuesta acerca a alguien a terminar su tesis.<div class="acciones" id="difundir-acciones"></div></div>
       </div>
     </div>
   </section>
@@ -85,6 +71,7 @@
           <div class="paso"><b>La ficha</b>Completás los datos acá abajo, o se los pasás a una IA. Te queda un archivo de texto.</div>
           <div class="paso"><b>Subirla</b>La mandás a moderación o la subís vos a GitHub. Cuando cierra, se oculta sola.</div>
         </div>
+        <div class="nota difundir" style="max-width:80ch"><b>Cuando tu estudio aparezca, difundilo en tus espacios.</b> Compartilo en los grupos de tu cursada, tu cátedra, tu agrupación y tus redes. Cada estudio tiene su botón Compartir, que arma el mensaje con el enlace directo.</div>
         <div class="nota" style="max-width:80ch"><b>¿Pensás presentarlo en un congreso o en una revista?</b> Pedí el aval de un comité de ética antes de empezar a juntar respuestas. Muchos congresos y revistas lo exigen, y en general no se puede pedir después de recolectar los datos.</div>
 
         <div class="dos" style="margin-top:22px">
@@ -96,7 +83,7 @@
               <label for="c-resumen">Resumen (dos o tres oraciones)<textarea id="c-resumen" maxlength="400" rows="3"></textarea></label>
               <div class="fila">
                 <label for="c-uni">Universidad<select id="c-uni"></select></label>
-                <label for="c-unidad">Facultad o departamento<input id="c-unidad" placeholder="Facultad de Psicología"></label>
+                <label for="c-unidad">Facultad<input id="c-unidad" placeholder="Facultad de Psicología"></label>
               </div>
               <label for="c-area">Área<input id="c-area" placeholder="Psicología social"></label>
               <fieldset><legend>Aval</legend>
@@ -153,7 +140,7 @@
               <p>Así tu estudio cuenta como colaboración en el proyecto. Se hace desde el navegador, también en el celular, sin instalar nada.</p>
               <ol class="subir">
                 <li>Creá una cuenta gratis en GitHub, si no tenés.</li>
-                <li>Entrá al repositorio del proyecto y abrí la carpeta <b>estudios</b>.</li>
+                <li>Entrá a la carpeta <b>estudios</b> del proyecto en GitHub, con el enlace que está abajo de estos pasos.</li>
                 <li>Tocá <b>Add file</b> y después <b>Create new file</b>.</li>
                 <li>En el nombre poné el de tu ficha (termina en .json) y pegá el texto.</li>
                 <li>Tocá el botón verde: <b>Commit changes…</b> o <b>Propose changes</b>. GitHub arma una copia a tu nombre solo.</li>
@@ -175,7 +162,7 @@
         <div class="cols">
           <div><h3>No guardamos respuestas</h3><p>El botón Participar te lleva al formulario del equipo que investiga. La plataforma no registra quién entra ni qué responde, y no usa cookies ni analítica.</p></div>
           <div><h3>Cada estudio dice de dónde viene</h3><p>Una tesis o investigación de grado, un estudio con comité de ética o un trabajo práctico de una materia. La ficha muestra cuál es y lo revisa moderación antes de publicarlo. Si algo no cierra, avisale al EDI.</p></div>
-          <div><h3>Es código abierto</h3><p>Lo impulsa el EDI, y el código va a estar en un repositorio público. Agrupaciones, equipos y estudiantes de cualquier universidad pueden sumar estudios, universidades, escalas o mejoras desde su cuenta de GitHub.</p></div>
+          <div><h3>Es código abierto</h3><p>Lo impulsa el EDI, y el código va a estar en un repositorio público. Agrupaciones, equipos y estudiantes de cualquier universidad pueden sumar estudios, universidades o mejoras desde su cuenta de GitHub.</p></div>
           <div><h3>Antes de responder</h3><p>Leé el consentimiento informado del formulario. Participar es voluntario y podés dejar de responder cuando quieras.</p></div>
         </div>
       </div>

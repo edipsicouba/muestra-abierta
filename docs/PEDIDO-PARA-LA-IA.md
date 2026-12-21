@@ -33,7 +33,7 @@ Este es el formato exacto (reemplazá los valores):
   "resumen": "",
   "area": "",
   "universidad": "uba",
-  "unidad_academica": "",
+  "facultad": "",
   "responsable": { "nombre": "", "rol": "", "contacto": "correo@ejemplo.edu.ar" },
   "aval": { "tipo": "comite", "nombre": "", "codigo": "" },
   "consentimiento_informado": true,
